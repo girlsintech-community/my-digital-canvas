@@ -6,6 +6,7 @@ import Footer from "@/components/sections/Footer";
 import SectionHeading from "@/components/sections/SectionHeading";
 import { getYouTubeThumb } from "@/lib/youtube";
 import CompanyLogo from "@/components/CompanyLogo";
+import { EVENTS_ATTENDED, EVENTS_ORGANISED, eventPath } from "@/lib/events";
 
 const COMMUNITIES_BUILT = [
   {
@@ -371,14 +372,6 @@ const SESSIONS = [
 
 const INITIAL_SESSIONS = 6;
 
-const EVENTS_ATTENDED = [
-  "Date with Dev", "Devfest Jalandhar 2023", "Devfest Chandigarh 2023", "Devfest Noida 2023", "MUN", "CNCF Chandigarh 2023", "WOW Delhi", "D2D Chandigarh Conf", "GitHub Field Day", "IO Dehradun", "GCCD Chandigarh 2024", "InBM 2024", "Devfest 2024", "BSCon", "Build with AI at CGC University", "E Summit IIT Delhi", "Union Labs Meetup", "Chandigarh Meetup", "IWD: Redefine Possible", "AI Workshop", "Founders & Funders", "Aethir Event", "Tech Talk 1.0", "Nova Meetup", "Metamorphosis", "ETH Global Pragma", "AR Workshop", "E-Cell Event", "Water Day", "Conclave on Skill Development for MSME Sector 2025", "DPG Dialogue", "Devfest Noida 2025", "GenAI Hackathon", "Haryana Manufacturing Conclave", "Arise Summit", "Techsprint Screening", "Techsprint Finale", "Floral Fest", "MUG Chandigarh Meetup", "Tech Talk 2.0", "AI for Atmanirbhar Bharat", "AI for Impact Summit", "Gitinfinity", "Progressive Punjab Summit", "Hack N Win 3.0", "Entrepreneurship Awareness Session", "IOT Convergence", "Builder's Lab Mentorship Session", "Bharat Secure Summit", "TiECon Chandigarh 2026", "IMP Pitch", "IdeaX", "Build with AI Mohali 2026",
-];
-
-const EVENTS_ORGANISED = [
-  "Hacktoberfest Hack Day Chandigarh", "Cybersecurity Workshop (2023)", "Ethical Hacking Workshop", "Cyber Security Roadmap", "Road to Blockchain", "Kotlin Conf", "EmpowerHer", "ML Cohort", "Hack Aura", "Code at Christmas", "EmpowerHer 2.0", "Blockmeet", "Hack Fest", "Google Solution Challenge", "Road to Devcon", "Code & Connect Noida", "Code & Connect Delhi", "Code & Connect Chennai", "Code & Connect Bangalore", "Hackemon", "Starknet Roadshow", "Bitcoin Pizza Party", "HackArCode", "Chandigarh Meetup", "GCCD 2025", "Devfest Chandigarh 2025", "25x Meetups at Letz Connect", "Vibe Coding 0 to 1 Workshop", "I2P Fellowship",
-];
-
 const FEATURED_EVENTS_ORGANISED = [
   {
     title: "Hacktoberfest Hack Day Chandigarh",
@@ -588,7 +581,7 @@ const CommunityPage = () => {
                 <h4 className="font-serif text-lg font-semibold text-foreground">Events Attended ({EVENTS_ATTENDED.length})</h4>
                 <ExternalLink size={18} className="text-muted-foreground" />
               </div>
-              <p className="text-sm text-muted-foreground mt-2">Browse the full list with details, pictures and a short gallery.</p>
+              <p className="text-sm text-muted-foreground mt-2">Browse the full list, each event has its own page with details.</p>
             </Link>
 
             {/* Organised */}
@@ -623,10 +616,13 @@ const CommunityPage = () => {
                     </div>
                   ))}
                   <div className="flex flex-wrap gap-2">
-                    {EVENTS_ORGANISED.map((e, i) => (
-                      <span key={i} className="text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground">{e}</span>
+                    {EVENTS_ORGANISED.map((e) => (
+                      <Link key={e.slug} to={eventPath(e)} className="text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors">{e.name}</Link>
                     ))}
                   </div>
+                  <Link to="/events-organised" className="inline-flex items-center gap-1 text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground">
+                    See all organised events <ExternalLink size={12} />
+                  </Link>
                 </div>
               )}
             </div>

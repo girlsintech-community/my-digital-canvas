@@ -10,6 +10,14 @@ const avatarFor = (slug: string): string | undefined => {
 
 const RECS = [
   {
+    name: "Ekta Agrawal",
+    title: "Director @SheBuilds Foundation | Product @LOCI Group | Co-Author of Rise Up & Lead by One Golden Nugget (coming soon!)",
+    linkedin: "https://www.linkedin.com/in/theektaagrawal/",
+    date: "July 2, 2026",
+    relation: "Ekta worked with Manik on the same team",
+    text: "Having worked with Manik through SheBuilds, I've seen firsthand his unwavering commitment to creating meaningful impact for girls in technology. What truly sets Manik apart is his ability to bring people together with authenticity and empathy. He is a natural community builder who leads with intention and creates lasting value for those around him. I'm incredibly proud of his journey.",
+  },
+  {
     name: "Shivam Garg",
     title: "Developer Relation @ HeLaLabs (L1) | Culture + Community x Developer Growth | Program Manager @GSSoC 23 | Contributor @Chainlink @Hivechain @COREchain",
     linkedin: "https://www.linkedin.com/in/meshivamgarg/",
