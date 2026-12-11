@@ -85,6 +85,20 @@ const CATEGORIES: ArticleCategory[] = [
 
 const PODCASTS = [
   {
+    title: "People of the Community",
+    guest: "Shrawan Saproo",
+    guestRole: "DevRel & Community Associate at Nasiko",
+    guestLinkedIn: "https://www.linkedin.com/in/shrawan513/",
+    youtube: "https://youtu.be/xuuT0lRSw8U?si=lIOAb3Eq8KV-MRgx",
+  },
+  {
+    title: "Code, Content and Community: Daily Life in DevRel",
+    guest: "Saurav Jain",
+    guestRole: "Senior Developer Community Manager at Apify",
+    guestLinkedIn: "https://www.linkedin.com/in/sauain/",
+    youtube: "https://youtu.be/7X_6Zu2cvBE?si=iaHhFe9HJJZmM_9V",
+  },
+  {
     title: "Community Building: Fireside Chat with Shivam Garg",
     guest: "Shivam Garg",
     guestRole: "DevRel at Outdefine",

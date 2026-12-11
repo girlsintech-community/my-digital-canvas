@@ -159,9 +159,13 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     heading: "I bring growth wherever I go.",
     description: "A short story of who I am, what I've built, and why I keep showing up for people.",
     paragraphs: [
-      "Hey, I'm Manik — a builder, community architect, and growth catalyst based in Chandigarh, India. I founded Girls Leading Tech, a non-profit community of 4,000+ women in tech across 900+ colleges and 25+ Indian states — hosting 55+ mentorship sessions, hackathons like HackAura (1,700+ hackers) and Global AI Buildathon (700+ hackers), and featuring speakers from Google, Amazon, Microsoft, Uber, Salesforce, and more.",
-      "As a Business Development Manager at BlockOn Ventures, I managed partnerships and on-ground operations for 8 exclusive events during ETH Global India Week. I've also served as Community Manager at ProPeers and the Association of Cyber Security.",
-      "Recognised as the Youngest CMX Director Worldwide by CMX, a STEM Educator Award winner, and a McKinsey Forward Fellow — I bring a relentless drive to create meaningful impact through community, content, and collaboration.",
+      "I'm Manik based out of India. I've been in the <strong>Community & DevRel</strong> space for the last 3.5 years. I worked across many domains of technology including <strong>AI, Blockchain, Open Source, Cloud, and Cyber Security</strong>.",
+      "I started my journey with <a href=\"https://acssociety.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">ACS</a>, a cyber security centric community where I used to host security talks, do email marketing, and create GTM strategies. Served as a community manager there and led a team of 6. Followed by starting a Blockchain Community called <a href=\"https://www.linkedin.com/company/lamit-club/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Lamit Club</a> in my region where I hosted online and offline events, leading a team of 20 people.",
+      "With time, I contributed to creating more impact in the developer ecosystem to make it inclusive, so I started a Non-Profit Community called <a href=\"https://www.linkedin.com/company/girlsleadingtech/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Girls Leading Tech</a> to support and empower girls across India. Nurtured the community from <strong>0 to 5,000+ girls</strong>, impacting thousands of girls via social media, and we organised <strong>110+ mentorship sessions</strong>.",
+      "I also represent <a href=\"https://www.cmxhub.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">CMX</a> as their chapter director of my local region where I hosted <strong>10+ DevRels</strong> for a podcast session. Recordings are available on my <a href=\"https://www.youtube.com/@themanikdiaries\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">YouTube Channel</a>.",
+      "I got enrolled in Global programs like <a href=\"https://thecommunitycollective.co/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">The Community Collective</a>, <a href=\"https://www.aspireleaders.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Aspire Institute</a>, <a href=\"https://www.mckinsey.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">McKinsey Forward Leaders</a>, and <a href=\"https://www.udacity.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Udacity Fellowship</a> where I learnt about Community Building, AI, and Inclusive use of technology.",
+      "To support students of my university, I started <a href=\"https://www.letzconnect.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Letz Connect</a> to connect them with their seniors and provide them with mentorship and the right guidance early on, building a place which I hoped existed before. Grew it to <strong>500+ members</strong>, hosting <strong>100+ meetups in 1 year</strong>.",
+      "Along the way I organised many events, hackathons, cohorts, fellowship programs, and mentored many aspiring community leaders and students in their learning phase. Impacting thousands of students through my initiatives.",
     ],
     detailedBio: [
       "My journey began with a simple belief: access to opportunity should never be constrained by background, gender, or location.",
@@ -438,6 +442,15 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
   ],
   eventsOrganised: [
+    {
+      id: "e0",
+      title: "Hacktoberfest Hack Day Chandigarh (MLH Supported, 8hrs IRL Hackathon)",
+      type: "organised",
+      date: "2026",
+      location: "Innovation Mission Punjab",
+      attendees: "160+ Registrations, 40+ Hackers",
+      link: "https://hackdaychandigarh.xyz/",
+    },
     {
       id: "e1",
       title: "Global AI Buildathon (700+ Hackers)",

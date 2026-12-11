@@ -52,6 +52,57 @@ const COMMUNITIES_BUILT = [
 
 const VOLUNTEERING = [
   {
+    org: "Developer Relations Foundation",
+    link: "https://dev-rel.org/",
+    role: "Community Member",
+    period: "Jan 2026 – Present",
+    location: "Wilmington, Delaware, United States",
+    bullets: [
+      "The Developer Relations Foundation, part of the nonprofit Linux Foundation, is an open community of practitioners who aim to elevate the professional practice of Developer Relations.",
+      "Joined DRF as a community member in <strong>January 2026</strong>.",
+      "Identified and responsibly reported a <strong>critical platform vulnerability</strong> to Ana (Program Manager), involving unauthorized member role changes and exposure of members' email addresses.",
+      "Attended all but one bi-weekly community touchpoint, actively engaging and witnessing the community's growth firsthand since Sept 2026.",
+      "The youngest community member attending the calls from the very beginning (started from Sept).",
+      "Hosted <strong>two Community Touchpoint Calls</strong> on 9 Dec and 16 Dec 2026.",
+      "Connected with experienced DevRel professionals from across the globe.",
+    ],
+  },
+  {
+    org: "Ethereum Foundation · Devcon VIII",
+    role: "Lead Volunteer",
+    period: "Jul 2026 – Nov 2026 · 5 mos",
+    location: "Mumbai, Maharashtra, India · Hybrid",
+    bullets: [
+      "Selected as a <strong>Lead Volunteer for Devcon 8</strong>, taking place for the first time in India at Jio World Centre, Mumbai.",
+      "Shortlisted as one of just <strong>20 Lead Volunteers globally</strong> from a pool of 300 selected volunteers through a competitive interview process.",
+      "Responsible for managing special rooms and coordinating volunteer teams to ensure smooth operations throughout the event in the PM shift (12 to 6).",
+      "Worked closely with the <strong>Ethereum Foundation</strong> team supporting event logistics, volunteer coordination, and on-ground execution to deliver a seamless experience for attendees, guests, and speakers.",
+      "Walked <strong>87k steps</strong> during my time as a lead to manage on-ground logistics.",
+      "Managed to record <strong>150GB of content</strong> documenting the event and recorded <strong>100+ people</strong>.",
+      "Met <strong>300+ people</strong> building and working in blockchain including <strong>Vitalik Buterin</strong> (Co-Founder of Ethereum).",
+    ],
+  },
+  {
+    org: "Global Shapers Chandigarh Hub",
+    role: "Core Team Member",
+    period: "July 2026 – Nov 2026",
+    bullets: [
+      "Attended \"Meet The Leader\" event organised by Global Shapers Hub Chandigarh, connected with all hub members, showed interest in joining the team, got interviewed a week later, and got in.",
+      "Organised <strong>Let It Out</strong>, a mental health and wellness paid workshop.",
+      "Supported at <strong>EcoPravah: Climate Walk</strong> at Sukhna Lake.",
+      "Attended and contributed to internal team meetings and offline team gatherings.",
+    ],
+  },
+  {
+    org: "Web3Privacy Now",
+    link: "https://www.linkedin.com/company/web3privacynow/home/",
+    role: "Volunteer",
+    period: "Eth Cypherpunk 2026",
+    bullets: [
+      "Volunteered with <strong>Web3Privacy Now</strong> for <strong>Eth Cypherpunk 2026</strong>.",
+    ],
+  },
+  {
     org: "GDG on Campus, CGC Landran",
     role: "Mentor",
     period: "Oct 2025 – Present",
@@ -325,7 +376,20 @@ const EVENTS_ATTENDED = [
 ];
 
 const EVENTS_ORGANISED = [
-  "Cybersecurity Workshop (2023)", "Ethical Hacking Workshop", "Cyber Security Roadmap", "Road to Blockchain", "Kotlin Conf", "EmpowerHer", "ML Cohort", "Hack Aura", "Code at Christmas", "EmpowerHer 2.0", "Blockmeet", "Hack Fest", "Google Solution Challenge", "Road to Devcon", "Code & Connect Noida", "Code & Connect Delhi", "Code & Connect Chennai", "Code & Connect Bangalore", "Hackemon", "Starknet Roadshow", "Bitcoin Pizza Party", "HackArCode", "Chandigarh Meetup", "GCCD 2025", "Devfest Chandigarh 2025", "25x Meetups at Letz Connect", "Vibe Coding 0 to 1 Workshop", "I2P Fellowship",
+  "Hacktoberfest Hack Day Chandigarh", "Cybersecurity Workshop (2023)", "Ethical Hacking Workshop", "Cyber Security Roadmap", "Road to Blockchain", "Kotlin Conf", "EmpowerHer", "ML Cohort", "Hack Aura", "Code at Christmas", "EmpowerHer 2.0", "Blockmeet", "Hack Fest", "Google Solution Challenge", "Road to Devcon", "Code & Connect Noida", "Code & Connect Delhi", "Code & Connect Chennai", "Code & Connect Bangalore", "Hackemon", "Starknet Roadshow", "Bitcoin Pizza Party", "HackArCode", "Chandigarh Meetup", "GCCD 2025", "Devfest Chandigarh 2025", "25x Meetups at Letz Connect", "Vibe Coding 0 to 1 Workshop", "I2P Fellowship",
+];
+
+const FEATURED_EVENTS_ORGANISED = [
+  {
+    title: "Hacktoberfest Hack Day Chandigarh",
+    subtitle: "Officially Supported by MLH · Innovation Mission Punjab",
+    website: "https://hackdaychandigarh.xyz/",
+    highlights: [
+      "<strong>160+ Registrations</strong>, <strong>40+ Hackers</strong>, 8-hour IRL hackathon.",
+      "<strong>Sponsors:</strong> Redbull, DigitalOcean, Render, Girls Leading Tech, Cipher Schools, CometAI, Thinking Machine, .XYZ.",
+      "<strong>Media Partner:</strong> Unmute.",
+    ],
+  },
 ];
 
 const HACKATHONS_ATTENDED = [
@@ -374,7 +438,7 @@ const CommunityCard = ({ org, link, role, period, bullets }: {
   );
 };
 
-const VolunteerCard = ({ org, link, role, period, bullets }: { org: string; link?: string; role: string; period?: string; bullets: string[] }) => {
+const VolunteerCard = ({ org, link, role, period, location, bullets }: { org: string; link?: string; role: string; period?: string; location?: string; bullets: string[] }) => {
   return (
     <div className="border border-border/80 rounded-xl p-5 sm:p-6 bg-card/40 text-left hover:border-foreground/30 transition-colors shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
@@ -403,6 +467,9 @@ const VolunteerCard = ({ org, link, role, period, bullets }: { org: string; link
           <span className="font-serif italic font-semibold text-foreground text-sm sm:text-base">{org}</span>
         )}
       </div>
+      {location && (
+        <p className="text-xs text-muted-foreground mb-2">{location}</p>
+      )}
       {bullets.length > 0 && (
         <ul className="list-disc list-outside pl-5 space-y-1.5 text-sm text-foreground/90 leading-relaxed mt-2.5">
           {bullets.map((b, i) => (
@@ -533,10 +600,33 @@ const CommunityPage = () => {
                 </button>
               </div>
               {showEventsOrganised && (
-                <div className="flex flex-wrap gap-2 animate-fade-in">
-                  {EVENTS_ORGANISED.map((e, i) => (
-                    <span key={i} className="text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground">{e}</span>
+                <div className="space-y-4 animate-fade-in">
+                  {FEATURED_EVENTS_ORGANISED.map((ev) => (
+                    <div key={ev.title} className="rounded-lg border border-border/80 bg-card/40 p-4 text-left">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h5 className="font-semibold text-foreground text-sm sm:text-base">{ev.title}</h5>
+                        <a
+                          href={ev.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs underline underline-offset-4 text-muted-foreground hover:text-foreground"
+                        >
+                          Website <ExternalLink size={12} />
+                        </a>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1">{ev.subtitle}</p>
+                      <ul className="mt-2 list-disc list-outside pl-5 space-y-1 text-xs sm:text-sm text-foreground/90">
+                        {ev.highlights.map((item, idx) => (
+                          <li key={idx} dangerouslySetInnerHTML={{ __html: item }} />
+                        ))}
+                      </ul>
+                    </div>
                   ))}
+                  <div className="flex flex-wrap gap-2">
+                    {EVENTS_ORGANISED.map((e, i) => (
+                      <span key={i} className="text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground">{e}</span>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
