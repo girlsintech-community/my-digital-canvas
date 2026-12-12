@@ -22,7 +22,7 @@
     --secondary-foreground: 0 0% 0%;
 
     --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 25%;
+    --muted-foreground: 0 0% 0%;
 
     --accent: 0 0% 96%;
     --accent-foreground: 0 0% 0%;
@@ -48,32 +48,32 @@
 
   .dark {
     --background: 20 10% 8%;
-    --foreground: 40 20% 92%;
+    --foreground: 0 0% 100%;
 
     --card: 20 10% 8%;
-    --card-foreground: 40 20% 92%;
+    --card-foreground: 0 0% 100%;
 
     --popover: 20 10% 8%;
-    --popover-foreground: 40 20% 92%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 40 20% 92%;
+    --primary: 0 0% 100%;
     --primary-foreground: 20 10% 8%;
 
     --secondary: 20 8% 16%;
-    --secondary-foreground: 40 20% 92%;
+    --secondary-foreground: 0 0% 100%;
 
     --muted: 20 8% 16%;
-    --muted-foreground: 30 10% 55%;
+    --muted-foreground: 0 0% 100%;
 
     --accent: 20 8% 16%;
-    --accent-foreground: 40 20% 92%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 20 8% 20%;
     --input: 20 8% 20%;
-    --ring: 40 20% 92%;
+    --ring: 0 0% 100%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;

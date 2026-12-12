@@ -3,7 +3,7 @@ import { ArrowUpRight, Youtube } from "lucide-react";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
 import SectionHeading from "@/components/sections/SectionHeading";
-import ArticleThumb from "@/components/ArticleThumb";
+import ArticleCard from "@/components/ArticleCard";
 import { getYouTubeThumb } from "@/lib/youtube";
 
 type ArticleCategory = {
@@ -251,23 +251,9 @@ const ContentPage = () => {
               </button>
             ))}
           </div>
-          <div className="space-y-0">
+          <div className="grid gap-4 sm:grid-cols-2">
             {visibleArticles.map((a) => (
-              <a
-                key={a.link}
-                href={a.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 py-5 border-b border-border hover:border-foreground transition-colors text-left"
-              >
-                <ArticleThumb platform={category.platform} title={a.title} />
-                <h3 className="flex-1 min-w-0 font-serif text-base sm:text-lg md:text-xl text-foreground group-hover:text-muted-foreground transition-colors leading-snug">
-                  {a.title}
-                </h3>
-                <span className="shrink-0 text-muted-foreground group-hover:text-foreground transition-colors">
-                  <ArrowUpRight size={20} />
-                </span>
-              </a>
+              <ArticleCard key={a.link} title={a.title} link={a.link} platform={category.platform} />
             ))}
           </div>
           {!showAllArticles && category.articles.length > INITIAL_ARTICLES && (
@@ -295,13 +281,12 @@ const ContentPage = () => {
           <div className="mt-20">
             <SectionHeading>Podcasts</SectionHeading>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              {PODCASTS.map((p, index) => {
+              {PODCASTS.map((p) => {
                 const thumb = getYouTubeThumb(p.youtube);
                 return (
                   <article key={p.youtube} className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-foreground/40">
                     <a href={p.youtube} target="_blank" rel="noopener noreferrer" className="relative block aspect-video overflow-hidden bg-muted">
                       {thumb && <img src={thumb} alt={`${p.title} podcast thumbnail`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
-                      <span className="absolute left-3 top-3 rounded bg-background/90 px-2 py-1 text-xs font-semibold text-foreground">EP {String(index + 1).padStart(2, "0")}</span>
                       <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-foreground text-background"><Youtube size={16} /></span>
                     </a>
                     <div className="p-4 text-left">

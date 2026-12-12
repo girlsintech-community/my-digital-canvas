@@ -45,7 +45,7 @@ const PROJECTS: Project[] = [
     tag: "Web app",
     year: "2026",
     description:
-      "An open source personal site with a hidden admin panel, live GitHub contribution graph, accessibility widget with multi language support, and a shared visitor counter.",
+      "An open source personal site with a hidden admin panel, live GitHub contribution graph, and an accessibility widget with multi language support.",
     stack: ["React", "TypeScript", "Tailwind"],
     link: "https://github.com/manik-007",
   },

@@ -132,13 +132,12 @@ const PodcastsPage = () => {
         <div className="max-w-3xl mx-auto">
           <SectionHeading>Podcasts</SectionHeading>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {PODCASTS.map((p, index) => {
+            {PODCASTS.map((p) => {
               const thumb = getYouTubeThumb(p.youtube);
               return (
                 <article key={p.youtube} className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-foreground/40">
                   <a href={p.youtube} target="_blank" rel="noopener noreferrer" className="relative block aspect-video overflow-hidden bg-muted">
                     {thumb && <img src={thumb} alt={`${p.title} podcast thumbnail`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
-                    <span className="absolute left-3 top-3 rounded bg-background/90 px-2 py-1 text-xs font-semibold text-foreground">EP {String(index + 1).padStart(2, "0")}</span>
                     <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-foreground text-background"><Youtube size={16} /></span>
                   </a>
                   <div className="p-4 text-left">

@@ -1,7 +1,6 @@
 import { Home, ChevronDown, Menu, X, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import VisitorCounter from "./VisitorCounter";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 
 const WORK_SUB_LINKS = [
@@ -106,7 +105,7 @@ const Nav = () => {
     <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
       <nav className="max-w-3xl mx-auto pointer-events-auto bg-background/90 backdrop-blur-md border border-border rounded-2xl shadow-sm transition-all duration-200">
         <div className="flex items-center justify-between px-4 sm:px-6 py-2.5">
-          {/* Left items: Timezone & Visitor Counter */}
+          {/* Left items: Timezone */}
           <div className="hidden md:flex items-center gap-3">
             <span className="text-xs font-mono text-muted-foreground tracking-wide tabular-nums">
               {currentTime}
@@ -123,7 +122,6 @@ const Nav = () => {
                 </option>
               ))}
             </select>
-            <VisitorCounter />
           </div>
 
           {/* Desktop Navigation Links */}
@@ -223,7 +221,6 @@ const Nav = () => {
               >
                 <Home size={18} />
               </a>
-              <VisitorCounter />
             </div>
 
             <div className="flex items-center gap-3">

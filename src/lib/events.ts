@@ -115,4 +115,8 @@ export const findEvent = (kind: string | undefined, slug: string | undefined): E
   return list.find((e) => e.slug === slug);
 };
 
+// Year of an event, read from its date or, failing that, from its name.
+export const eventYear = (e: Pick<EventDetail, "name" | "date">): string | undefined =>
+  (e.date?.match(/20\d{2}/) ?? e.name.match(/20\d{2}/))?.[0];
+
 export const hasDetails = (e: EventDetail) => Boolean(e.description || e.highlights?.length);
