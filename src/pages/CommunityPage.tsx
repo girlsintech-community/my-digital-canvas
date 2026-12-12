@@ -378,9 +378,10 @@ const FEATURED_EVENTS_ORGANISED = [
     subtitle: "Officially Supported by MLH · Innovation Mission Punjab",
     website: "https://hackdaychandigarh.xyz/",
     highlights: [
-      "<strong>160+ Registrations</strong>, <strong>40+ Hackers</strong>, 8-hour IRL hackathon.",
-      "<strong>Sponsors:</strong> Redbull, DigitalOcean, Render, Girls Leading Tech, Cipher Schools, CometAI, Thinking Machine, .XYZ.",
-      "<strong>Media Partner:</strong> Unmute.",
+      "<strong>160+ Registrations</strong>, <strong>50 Hackers</strong> from 7+ colleges, <strong>32 Submissions</strong> in a 7 hour IRL hackathon.",
+      "<strong>₹16 Lakhs+ prize pool</strong> on 3 October 2026 at Innovation Mission Punjab, Mohali.",
+      "<strong>Sponsors:</strong> Major League Hacking, Red Bull, DigitalOcean, Render, .XYZ, Comet AI, Cipher Schools, Tinker Labs, Dodo Payments, Girls Leading Tech.",
+      "<strong>Media Partners:</strong> The Unmute, Banana Media Network.",
     ],
   },
 ];

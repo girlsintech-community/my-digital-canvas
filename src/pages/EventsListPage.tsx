@@ -117,8 +117,8 @@ const EventsListPage = ({ kind = "attended" }: { kind?: EventKind }) => {
                       {CATEGORY_LABEL[e.kind]}
                     </span>
                     <div className="aspect-[16/9] overflow-hidden rounded-t-lg bg-muted">
-                      {e.images?.[0] ? (
-                        <img src={e.images[0]} alt={e.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      {e.cover ?? e.images?.[0] ? (
+                        <img src={e.cover ?? e.images[0]} alt={e.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       ) : (
                         <div aria-hidden="true" className="grid h-full w-full place-items-center text-4xl font-semibold text-foreground/25">
                           {initials(e.name)}

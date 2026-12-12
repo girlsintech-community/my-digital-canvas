@@ -1,3 +1,5 @@
+import { ORGANISED_EXTRA } from "./eventsOrganised";
+
 export type EventKind = "attended" | "organised";
 
 export type EventDetail = {
@@ -10,11 +12,25 @@ export type EventDetail = {
   description?: string;
   highlights?: string[];
   website?: string;
-  recording?: string;
   images?: string[];
+  cover?: string;
+  mode?: string;
+  duration?: string;
+  audience?: string;
+  registrations?: string;
+  contributions?: string[];
+  agenda?: { time?: string; title: string }[];
+  people?: { label: string; list: EventPerson[] }[];
+  team?: string[];
+  sponsors?: string[];
+  partners?: string[];
+  recordings?: { title: string; url: string }[];
+  links?: { label: string; url: string }[];
 };
 
-type Extra = Omit<EventDetail, "name" | "slug" | "kind">;
+export type EventPerson = { name: string; title?: string; link?: string; topic?: string };
+
+export type Extra = Omit<EventDetail, "name" | "slug" | "kind">;
 
 export const slugify = (name: string) =>
   name
@@ -28,10 +44,10 @@ const ATTENDED_NAMES = [
 ];
 
 const ORGANISED_NAMES = [
-  "Hacktoberfest Hack Day Chandigarh", "Cybersecurity Workshop (2023)", "Ethical Hacking Workshop", "Cyber Security Roadmap", "Road to Blockchain", "Kotlin Conf", "EmpowerHer", "ML Cohort", "Hack Aura", "Code at Christmas", "EmpowerHer 2.0", "Blockmeet", "Hack Fest", "Google Solution Challenge", "Road to Devcon", "Code & Connect Noida", "Code & Connect Delhi", "Code & Connect Chennai", "Code & Connect Bangalore", "Hackemon", "Starknet Roadshow", "Bitcoin Pizza Party", "HackArCode", "Chandigarh Meetup", "GCCD 2025", "Devfest Chandigarh 2025", "25x Meetups at Letz Connect", "Vibe Coding 0 to 1 Workshop", "I2P Fellowship",
+  "Hacktoberfest Hack Day Chandigarh", "Devcon VIII", "Idea 2 Product Fellowship", "Vibe Coding 0 to 1 Workshop", "EmpowerHer 2.0", "Code at Christmas 2025", "Devfest Chandigarh 2025", "HackAura", "Google Cloud Community Days 2025", "ML Cohort", "Blockmeet", "Bitcoin Pizza Party Ambala", "Hackemon", "Hack Fest Hackathon", "Google Solution Challenge Mohali", "EmpowerHer 2025", "Road to Blockchain", "Code & Connect Chennai", "Code & Connect Bangalore", "Code & Connect Delhi", "Code & Connect Noida", "Road to Devcon", "Starknet Roadshow", "HackArCode Hackathon", "KotlinConf 2024", "Cyber Security Roadmap Seminar, Cyber 101", "Ethical Hacking & Cyber Threat Intelligence Workshop", "Cybersecurity Workshop", "Chandigarh Meetup", "25x Meetups at Letz Connect",
 ];
 
-// Extra detail per event, keyed by event name. Add date, location, role, highlights, website or images here.
+// Extra detail per attended event, keyed by event name. Organised events are detailed in eventsOrganised.ts.
 const ATTENDED_EXTRA: Record<string, Extra> = {
   "Bharat Secure Summit": { description: "A national gathering on cybersecurity, digital infrastructure and India's secure tech roadmap." },
   "TiECon Chandigarh 2026": { date: "2026", location: "Chandigarh", description: "TiE's flagship entrepreneurship conference, where I connected with founders, investors and the regional startup ecosystem." },
@@ -42,64 +58,6 @@ const ATTENDED_EXTRA: Record<string, Extra> = {
   "GitHub Field Day": { description: "GitHub community gathering with maintainers, campus experts and open source organisers.", website: "https://medium.com/@manik23265/dream-come-true-i-attended-my-first-github-field-day-fb1fac9f9216" },
   "BSCon": { location: "IIT Delhi", description: "Blockchain and Web3 conference at IIT Delhi, where I pitched sponsorships and met builders across India." },
   "ETH Global Pragma": { description: "Ethereum focused builder event with workshops and project showcases." },
-};
-
-const ORGANISED_EXTRA: Record<string, Extra> = {
-  "Hacktoberfest Hack Day Chandigarh": {
-    location: "Innovation Mission Punjab",
-    description: "An 8 hour in person hackathon, officially supported by MLH.",
-    website: "https://hackdaychandigarh.xyz/",
-    highlights: [
-      "<strong>160+ Registrations</strong>, <strong>40+ Hackers</strong>, 8 hour IRL hackathon.",
-      "<strong>Sponsors:</strong> Redbull, DigitalOcean, Render, Girls Leading Tech, Cipher Schools, CometAI, Thinking Machine, .XYZ.",
-      "<strong>Media Partner:</strong> Unmute.",
-    ],
-  },
-  "ML Cohort": {
-    role: "Organiser, Girls Leading Tech",
-    description: "A month long initiative to educate and provide mentorship to girls in AI.",
-    highlights: [
-      "Over <strong>1,100 applications</strong> from 7+ countries, and 600+ mentees joined.",
-      "Around 400 projects created through daily challenges and project spotlights.",
-      "8 mentors and 11 exclusive mentorship sessions.",
-    ],
-  },
-  "Hack Aura": {
-    role: "Organiser, Girls Leading Tech",
-    description: "A 24 hour virtual hackathon powered by 14 sponsors and supported by 45+ community partners.",
-    highlights: [
-      "<strong>1,700+ hackers</strong> and 150+ projects across 3 tracks: AI, Web3 and Open Innovation.",
-      "20 podcasts, 4 quizzes, 3 workshops and 1 gaming activity in a 24 hour livestream.",
-    ],
-  },
-  "EmpowerHer": {
-    description: "A flagship event run in collaboration with Girls Leading Tech.",
-    highlights: ["<strong>330+ registrations</strong>, one of the highest among CMX chapters."],
-  },
-  "Google Solution Challenge": {
-    location: "Chandigarh",
-    description: "Google Solution Challenge Bootcamp, Chandigarh Edition, which I organised and coordinated.",
-    highlights: ["Hosted <strong>400+ students from 30+ colleges</strong>.", "Ensured a smooth experience for speakers and overall event management."],
-  },
-  "Road to Devcon": {
-    location: "Chandigarh University",
-    description: "Led end to end planning and execution of Road to Devcon at Chandigarh University.",
-    highlights: ["<strong>110+ registrations</strong> and 70+ attendees."],
-  },
-  "Hackemon": {
-    description: "A 36 hour Pokémon themed hackathon, where I spearheaded sponsorship efforts.",
-    highlights: ["Collaborated with 14 co-organisers and led 9 volunteers."],
-  },
-  "Starknet Roadshow": {
-    location: "Antier Solutions",
-    description: "Starknet India Roadshow, a 2 day in person event hosted at Antier Solutions.",
-  },
-  "Code & Connect Noida": { location: "Noida", description: "Led outreach and sponsorship for the Code & Connect meetup, managing a 10 member volunteer team." },
-  "Code & Connect Delhi": { location: "Delhi", description: "Led outreach and sponsorship for the Code & Connect meetup, managing a 10 member volunteer team." },
-  "Vibe Coding 0 to 1 Workshop": {
-    description: "A hands on vibe coding workshop with Vrijraj Singh.",
-    recording: "https://youtu.be/zzBp4GQLgFc?si=-VIwU3Oe0RxtEWLF",
-  },
 };
 
 const build = (names: string[], kind: EventKind, extra: Record<string, Extra>): EventDetail[] =>
