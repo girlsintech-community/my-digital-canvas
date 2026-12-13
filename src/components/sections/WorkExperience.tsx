@@ -1,15 +1,18 @@
 import { useSiteContent } from "@/hooks/useSiteContent";
 import CompanyLogo from "@/components/CompanyLogo";
+import type { WorkItem } from "@/lib/contentStore";
 
-const WorkExperience = () => {
+type Props = { id?: string; title?: string; items?: WorkItem[] };
+
+const WorkExperience = ({ id = "experience", title = "Professional Experience", items }: Props) => {
   const content = useSiteContent();
-  const experiences = content.work && content.work.length > 0 ? content.work : [];
+  const experiences = items ?? (content.work && content.work.length > 0 ? content.work : []);
 
   return (
-    <section id="experience" className="mb-8">
+    <section id={id} className="mb-8">
       <div className="border-b border-foreground/30 pb-1 mb-4">
         <h2 className="font-serif text-lg sm:text-xl font-bold tracking-wider uppercase text-foreground">
-          Professional Experience
+          {title}
         </h2>
       </div>
       <div className="space-y-6">

@@ -1,3 +1,5 @@
+import { STATS } from "./stats";
+
 export interface WorkItem {
   id: string;
   role: string;
@@ -106,6 +108,7 @@ export interface SiteContent {
   };
   whatIDo: WhatIDoCard[];
   work: WorkItem[];
+  communityWork: WorkItem[];
   impact: ImpactItem[];
   education: EducationItem[];
   awards: AwardItem[];
@@ -142,27 +145,27 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   hero: {
     name: "Manik",
     tagline: "I build for impact and bring people together.",
-    bioParagraph1: "Hey, I'm Manik — a builder, community architect, and growth catalyst based in Chandigarh, India. Founder of Girls Leading Tech (4,000+ women in tech across 900+ colleges).",
+    bioParagraph1: `Hey, I'm Manik, a community manager and DevRel in ${STATS.city}, moving to Bengaluru in ${STATS.graduation}. Founder of Girls Leading Tech (${STATS.gltMembers} members across ${STATS.gltColleges} colleges).`,
     bioParagraph2: "Ex-Business Development Manager @ BlockOn Ventures, Ex-Community Manager @ ProPeers & Association for Cyber Security. Youngest CMX Director Worldwide, STEM Educator Award winner, and McKinsey Forward Fellow.",
-    location: "Chandigarh, India",
+    location: STATS.location,
     milestones: [
       "Started YouTube at the age of 14.",
       "Scaled a YouTube channel from 0 to 148K at the age of 16.",
-      "Built a non-profit community of 4K girls in tech to empower & support them at the age of 19.",
+      `Built a non-profit community of ${STATS.gltMembers} girls in tech to empower & support them at the age of 19.`,
       "Met 5,000+ people at the age of 21.",
       "Currently learning AI & upskilling myself.",
     ],
-    roles: ["Builder", "Creator", "Educator", "Podcaster", "Public Speaker", "Leader", "Writer", "Traveller", "Engineer", "Mentor", "Changemaker"],
+    roles: ["Community Manager", "DevRel", "Technical Writer"],
   },
   about: {
     eyebrow: "About Manik",
     heading: "I bring growth wherever I go.",
     description: "A short story of who I am, what I've built, and why I keep showing up for people.",
     paragraphs: [
-      "I'm Manik based out of India. I've been in the <strong>Community & DevRel</strong> space for the last 3.5 years. I worked across many domains of technology including <strong>AI, Blockchain, Open Source, Cloud, and Cyber Security</strong>.",
+      `I'm Manik, a community manager and DevRel based in ${STATS.city}, moving to Bengaluru in ${STATS.graduation}. I've been in the <strong>Community & DevRel</strong> space for the last 3.5 years. I worked across many domains of technology including <strong>AI, Blockchain, Open Source, Cloud, and Cyber Security</strong>.`,
       "I started my journey with <a href=\"https://acssociety.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">ACS</a>, a cyber security centric community where I used to host security talks, do email marketing, and create GTM strategies. Served as a community manager there and led a team of 6. Followed by starting a Blockchain Community called <a href=\"https://www.linkedin.com/company/lamit-club/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Lamit Club</a> in my region where I hosted online and offline events, leading a team of 20 people.",
-      "With time, I contributed to creating more impact in the developer ecosystem to make it inclusive, so I started a Non-Profit Community called <a href=\"https://www.linkedin.com/company/girlsleadingtech/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Girls Leading Tech</a> to support and empower girls across India. Nurtured the community from <strong>0 to 5,000+ girls</strong>, impacting thousands of girls via social media, and we organised <strong>110+ mentorship sessions</strong>.",
-      "I also represent <a href=\"https://www.cmxhub.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">CMX</a> as their chapter director of my local region where I hosted <strong>10+ DevRels</strong> for a podcast session. Recordings are available on my <a href=\"https://www.youtube.com/@themanikdiaries\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">YouTube Channel</a>.",
+      `With time, I contributed to creating more impact in the developer ecosystem to make it inclusive, so I started a Non-Profit Community called <a href=\"https://www.linkedin.com/company/girlsleadingtech/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Girls Leading Tech</a> to support and empower girls across India. Nurtured the community from <strong>0 to ${STATS.gltMembers} girls</strong> across <strong>${STATS.gltColleges} colleges</strong>, impacting thousands of girls via social media, and we organised <strong>${STATS.gltSessions} mentorship sessions</strong>.`,
+      `I also represent <a href=\"https://www.cmxhub.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">CMX</a> as their chapter director of my local region where I hosted <strong>${STATS.showGuests} DevRel professionals across ${STATS.showCountries} countries</strong> for The DevRel Uni Show. Recordings are available on my <a href=\"https://www.youtube.com/@themanikdiaries\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">YouTube Channel</a>.`,
       "I got enrolled in Global programs like <a href=\"https://thecommunitycollective.co/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">The Community Collective</a>, <a href=\"https://www.aspireleaders.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Aspire Institute</a>, <a href=\"https://www.mckinsey.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">McKinsey Forward Leaders</a>, and <a href=\"https://www.udacity.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Udacity Fellowship</a> where I learnt about Community Building, AI, and Inclusive use of technology.",
       "To support students of my university, I started <a href=\"https://www.letzconnect.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Letz Connect</a> to connect them with their seniors and provide them with mentorship and the right guidance early on, building a place which I hoped existed before. Grew it to <strong>500+ members</strong>, hosting <strong>100+ meetups in 1 year</strong>.",
       "Along the way I organised many events, hackathons, cohorts, fellowship programs, and mentored many aspiring community leaders and students in their learning phase. Impacting thousands of students through my initiatives.",
@@ -176,7 +179,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "Youngest CMX Director Worldwide",
       "STEM Educator Award Winner",
       "McKinsey Forward Fellow",
-      "Founder, Girls Leading Tech (4,000+ Members)",
+      `Founder, Girls Leading Tech (${STATS.gltMembers} Members)`,
     ],
   },
   whatIDo: [
@@ -206,8 +209,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       type: "Remote",
       website: "https://www.blockon.biz/",
       bullets: [
-        "Handled the Partnerships, Sponsorships and On-Ground Operations for India Blockchain Month",
-        "Outreached to 80+ partners in 1 week and locked 5+ deals for India Blockchain Month",
+        "Ran partnerships, sponsorships and on-ground operations for India Blockchain Month.",
+        "Reached out to 80+ partners in one week and closed 5+ deals for India Blockchain Month.",
       ],
     },
     {
@@ -232,23 +235,96 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       type: "Hybrid",
       website: "https://acssociety.com/",
       bullets: [
-        "Organized 10 Security Talks with an average attendance of 50+ participants each.",
-        "Moderated the logistics and production work alongside coordinating with the designing team and operations team.",
-        "Outreached to 300+ partners via social media platforms.",
+        "Ran 10 security talks with an average attendance of 50+.",
+        "Ran logistics and production for each talk, coordinating the design and operations teams.",
+        "Reached out to 300+ partners across social platforms.",
+      ],
+    },
+  ],
+  communityWork: [
+    {
+      id: "c1",
+      role: "Chapter Director",
+      company: "CMX Mohali",
+      location: "Mohali, India",
+      period: "",
+      type: "",
+      website: "https://www.cmxhub.com/",
+      bullets: [
+        `Grew the chapter to ${STATS.cmxMembers} members and ran ${STATS.cmxEvents} events with speakers from Microsoft, Appwrite and Hashnode.`,
+        `Hosted and published The DevRel Uni Show: ${STATS.showGuests} DevRel professionals across ${STATS.showCountries} countries.`,
+        "CMX Director of the Month (Oct 2024); Most Promising Director Debut.",
+      ],
+    },
+    {
+      id: "c2",
+      role: "Founder",
+      company: "Girls Leading Tech",
+      location: "India",
+      period: "2023 – Present",
+      type: "Non-profit",
+      website: "https://girlsleadingtech.com/",
+      bullets: [
+        `Built a community of ${STATS.gltMembers} girls in tech across ${STATS.gltColleges} colleges in ${STATS.gltStates} states, with ${STATS.gltFollowers} followers.`,
+        `Ran ${STATS.gltSessions} mentorship sessions and a session series that has hosted founders, engineers and DevRel leaders.`,
+      ],
+    },
+    {
+      id: "c3",
+      role: "Community Lead",
+      company: "HackAura",
+      location: "Remote",
+      period: "",
+      type: "",
+      website: "https://hackaura.girlsleadingtech.com/",
+      bullets: [
+        `Ran a ${STATS.hackauraDiscord} member developer Discord: onboarding, moderation and event programming.`,
+      ],
+    },
+    {
+      id: "c4",
+      role: "Volunteer Lead",
+      company: "Devcon VIII",
+      location: "",
+      period: "",
+      type: "",
+      website: "",
+      bullets: ["Led a team of 20 volunteers to run the conference."],
+    },
+    {
+      id: "c5",
+      role: "Campaign Lead",
+      company: "Nexus",
+      location: "",
+      period: "",
+      type: "",
+      website: "",
+      bullets: ["Ran a month-long gaming campaign with a team of 15, ending with 75 participants."],
+    },
+    {
+      id: "c6",
+      role: "Founder",
+      company: "Letz Connect",
+      location: "Chandigarh",
+      period: "2023 – Present",
+      type: "",
+      website: "https://www.letzconnect.xyz/",
+      bullets: [
+        `Grew a student mentorship network to ${STATS.letzMembers} members and ran ${STATS.letzMeetups} meetups in the first year.`,
       ],
     },
   ],
   impact: [
     {
       id: "imp1",
-      metric: "4,000+",
+      metric: STATS.gltMembers,
       title: "Women in Tech Empowered",
-      description: "Built Girls Leading Tech across 900+ colleges & 25+ states with zero funding.",
+      description: `Built Girls Leading Tech across ${STATS.gltColleges} colleges & ${STATS.gltStates} states with zero funding.`,
       category: "Community",
     },
     {
       id: "imp2",
-      metric: "55+",
+      metric: STATS.gltSessions,
       title: "Mentorship Sessions & Hackathons",
       description: "Organized HackAura (1,700+ hackers) & Global AI Buildathon (700+ hackers).",
       category: "Events",
@@ -272,10 +348,13 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     {
       id: "edu1",
       institution: "CMX Academy",
-      location: "San Francisco, California, United States",
-      program: "MBA in Community Management and Community Building",
-      period: "June 2024 – March 2026",
+      location: "Remote",
+      program: "Community Management Programme",
+      period: "Jun 2024 – Mar 2026",
       link: "https://www.cmxhub.com/",
+      bullets: [
+        "Selected for CMX Academy's community management programme while serving as chapter director of CMX Mohali.",
+      ],
     },
     {
       id: "edu2",
@@ -407,8 +486,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     ],
   },
   skills: {
-    technical: ["Python", "Version Control", "React", "TypeScript", "HTML/CSS", "Git"],
-    nonTechnical: ["Community Building", "Business Analysis", "Social Media Management", "Content Creation", "Content Writing", "Podcasting"],
+    technical: ["Python (beginner)", "Git & GitHub", "HTML/CSS basics", "Discord bot development (in progress)", "AI tooling (ChatGPT, Lovable, Cursor)"],
+    nonTechnical: ["Community Building", "Developer Relations", "Event Production", "Content and Technical Writing", "Podcasting", "Social Media"],
     interpersonal: ["Leadership", "Public Speaking", "Team Work", "Effective Communication", "Creative", "Analytical Thinker", "Problem Solver", "Decision Making"],
   },
   testimonials: [
@@ -551,8 +630,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     youtube: "https://www.youtube.com/@manikofficialll",
     twitter: "https://x.com/manikofficialll",
     instagram: "https://www.instagram.com/manikofficialll/",
-    metaTitle: "Manik's Portfolio",
-    metaDescription: "Builder, community architect, and growth catalyst. Founder of Girls Leading Tech.",
+    metaTitle: "Manik — Community Manager & DevRel",
+    metaDescription: "Community manager and DevRel. Founder of Girls Leading Tech.",
   },
 };
 
@@ -573,6 +652,7 @@ export const getSiteContent = (): SiteContent => {
       skills: { ...DEFAULT_SITE_CONTENT.skills, ...(parsed.skills || {}) },
       whatIDo: parsed.whatIDo || DEFAULT_SITE_CONTENT.whatIDo,
       work: parsed.work || DEFAULT_SITE_CONTENT.work,
+      communityWork: parsed.communityWork || DEFAULT_SITE_CONTENT.communityWork,
       impact: parsed.impact || DEFAULT_SITE_CONTENT.impact,
       education: parsed.education || DEFAULT_SITE_CONTENT.education,
       awards: parsed.awards || DEFAULT_SITE_CONTENT.awards,

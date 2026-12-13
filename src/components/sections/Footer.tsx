@@ -1,7 +1,17 @@
 import { useState } from "react";
-import { ArrowUpRight, Calendar, Github, Heart, Instagram, Linkedin, Mail, MapPin, Send, Twitch, Twitter, Youtube } from "lucide-react";
+import { ArrowUpRight, Calendar, FileText, Github, Heart, Instagram, Linkedin, Mail, MapPin, Send, Twitch, Twitter, Youtube } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AdminModal } from "@/components/admin/AdminModal";
+import { useSiteContent } from "@/hooks/useSiteContent";
+import { STATS } from "@/lib/stats";
+
+const FOOTER_LINKS = [
+  { label: "Projects", to: "/projects" },
+  { label: "Writing", to: "/content" },
+  { label: "Events", to: "/events-organised" },
+  { label: "Wall of Love", to: "/wall-of-love" },
+  { label: "Resume", to: "/resume" },
+];
 
 const FOOTER_SOCIALS = [
   { icon: Youtube, href: "https://www.youtube.com/@themanikdiaries", label: "YouTube" },
@@ -19,6 +29,7 @@ const FOOTER_SOCIALS = [
 
 const Footer = () => {
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const resumeUrl = useSiteContent().settings?.resumeUrl;
 
   return (
     <footer className="border-t border-border px-6 sm:px-10 pt-16 pb-8">
@@ -37,6 +48,11 @@ const Footer = () => {
             <a href="mailto:manik.officialwork@gmail.com" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
               <Mail size={16} /> Email me
             </a>
+            {resumeUrl && (
+              <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+                <FileText size={16} /> Resume (PDF)
+              </a>
+            )}
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             {FOOTER_SOCIALS.map((s) => (
@@ -52,10 +68,17 @@ const Footer = () => {
             ))}
           </div>
         </div>
+        <nav aria-label="Footer" className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+          {FOOTER_LINKS.map((l) => (
+            <Link key={l.to} to={l.to} className="text-foreground underline-offset-4 hover:underline">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground sm:flex-row">
           <div className="flex items-center gap-1.5">
             <MapPin size={14} />
-            <span>Chandigarh, India</span>
+            <span>{STATS.location}</span>
           </div>
           <p className="no-justify">© {new Date().getFullYear()} Manik. All rights reserved.</p>
           <p className="no-justify flex items-center gap-1">

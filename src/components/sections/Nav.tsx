@@ -1,11 +1,11 @@
 import { Home, ChevronDown, Menu, X, Sun, Moon } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AccessibilityWidget from "@/components/AccessibilityWidget";
 
 const WORK_SUB_LINKS = [
   { label: "Projects", href: "/projects" },
-  { label: "Content", href: "/content" },
+  { label: "Events", href: "/events-organised" },
   { label: "Community", href: "/community" },
   { label: "Impact", href: "/impact" },
   { label: "Testimonials", href: "/wall-of-love" },
@@ -56,12 +56,29 @@ const Nav = () => {
     }
     return true;
   });
+  const workRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const [zone, setZone] = useState<string>(() => localStorage.getItem("tz") || "Asia/Kolkata");
   const currentTz = TIMEZONES.find((t) => t.zone === zone) || TIMEZONES[0];
   const currentTime = useZoneTime(zone);
   useEffect(() => { localStorage.setItem("tz", zone); }, [zone]);
+
+  useEffect(() => {
+    if (!workDropdownOpen) return;
+    const onPointer = (e: PointerEvent) => {
+      if (workRef.current && !workRef.current.contains(e.target as Node)) setWorkDropdownOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setWorkDropdownOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [workDropdownOpen]);
 
   useEffect(() => {
     if (dark) {
@@ -146,13 +163,20 @@ const Nav = () => {
 
             {/* Work Dropdown */}
             <div
+              ref={workRef}
               className="relative"
               onMouseEnter={() => setWorkDropdownOpen(true)}
               onMouseLeave={() => setWorkDropdownOpen(false)}
+              onFocus={() => setWorkDropdownOpen(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node)) setWorkDropdownOpen(false);
+              }}
             >
               <button
-                onClick={() => setWorkDropdownOpen(!workDropdownOpen)}
-                className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors py-1 focus:outline-none"
+                onClick={() => setWorkDropdownOpen(true)}
+                aria-haspopup="true"
+                aria-expanded={workDropdownOpen}
+                className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors py-1 rounded focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
               >
                 Work
                 <ChevronDown size={14} className={`transition-transform duration-200 ${workDropdownOpen ? "rotate-180" : ""}`} />
@@ -177,11 +201,19 @@ const Nav = () => {
             </div>
 
             <a
+              href="/content"
+              onClick={(e) => handleClick(e, "/content")}
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Writing
+            </a>
+
+            <a
               href="/diary"
               onClick={(e) => handleClick(e, "/diary")}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Diary
+              Life
             </a>
 
             <a
@@ -289,11 +321,19 @@ const Nav = () => {
             </div>
 
             <a
+              href="/content"
+              onClick={(e) => handleClick(e, "/content")}
+              className="block text-sm text-muted-foreground hover:text-foreground transition-colors py-0.5"
+            >
+              Writing
+            </a>
+
+            <a
               href="/diary"
               onClick={(e) => handleClick(e, "/diary")}
               className="block text-sm text-muted-foreground hover:text-foreground transition-colors py-0.5"
             >
-              Diary
+              Life
             </a>
 
             <a

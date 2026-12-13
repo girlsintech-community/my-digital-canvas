@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { STATS } from "@/lib/stats";
 import { Link } from "react-router-dom";
 import { Youtube, Twitter, ExternalLink, ChevronDown } from "lucide-react";
 import Nav from "@/components/sections/Nav";
@@ -15,11 +16,11 @@ const COMMUNITIES_BUILT = [
     role: "Founder & Builder",
     period: "June 2024 – Present",
     bullets: [
-      "Founded Girls Leading Tech from a WhatsApp group of 5 girls into a thriving community of <strong>4,000+ members</strong> across <strong>900+ colleges</strong> and <strong>25+ Indian states</strong>.",
+      `Founded Girls Leading Tech from a WhatsApp group of 5 girls into a thriving community of <strong>${STATS.gltMembers} members</strong> across <strong>${STATS.gltColleges} colleges</strong> and <strong>${STATS.gltStates} Indian states</strong>.`,
       "Built and managed a <strong>15-member core team</strong>, driving operations, events, partnerships, and growth strategy.",
-      "Hosted <strong>55+ mentorship sessions</strong>, 5 coffee chats, 4 GLT Spotlights, 20 Twitter spaces, and several unique initiatives including contests, \"How to Crack\" series, Valentine's Week, EmpowerHer on International Women's Day, and Yoga Day Special Session.",
+      `Hosted <strong>${STATS.gltSessions} mentorship sessions</strong>, 5 coffee chats, 4 GLT Spotlights, 20 Twitter spaces, and several unique initiatives including contests, "How to Crack" series, Valentine's Week, EmpowerHer on International Women's Day, and Yoga Day Special Session.`,
       "Collaborated with leading women-in-tech platforms like <strong>SheCanCode</strong> and featured speakers from <strong>Google, Amazon, Microsoft, Uber, Flipkart, Infosys, SAP, Salesforce</strong>, and more.",
-      "Grew digital presence to <strong>15K+ followers</strong>, 3.5K+ Substack and 1.7K+ Luma subscribers, and 20K+ YouTube views with 1,300 subscribers.",
+      `Grew digital presence to <strong>${STATS.gltFollowers} followers</strong>, 3.5K+ Substack and 1.7K+ Luma subscribers, and 20K+ YouTube views with 1,300 subscribers.`,
       "Organised <strong>Global AI Buildathon</strong>, an 8-hour virtual hackathon with 57K+ impressions, <strong>700+ hackers</strong>, and 81 AI projects addressing UN Sustainable Development Goals.",
       "Organised <strong>ML Cohort 1.0</strong>, a month-long initiative to educate and provide mentorship to girls in AI. With daily challenges and project spotlights, over <strong>1,100 applications</strong> from 7+ countries, 600+ mentees joined, and around 400 projects were created through learning from 8 mentors and attending 11 exclusive mentorship sessions.",
       "Organised <strong>HackAura</strong>, a 24-hour virtual hackathon powered by 14 sponsors and supported by 45+ community partners. With <strong>1,700+ hackers</strong>, 150+ projects were made across 3 tracks: AI, Web3 & Open Innovation. 20 podcasts, 4 quizzes, 3 workshops, and 1 gaming activity were conducted in a 24-hour livestream.",

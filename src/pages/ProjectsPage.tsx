@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
 import SectionHeading from "@/components/sections/SectionHeading";
+import { Link } from "react-router-dom";
+import { STATS } from "@/lib/stats";
 
 type Project = {
   title: string;
@@ -11,43 +13,43 @@ type Project = {
   description: string;
   stack: string[];
   link?: string;
+  linkLabel?: string;
 };
 
 const PROJECTS: Project[] = [
   {
     title: "Girls Leading Tech",
-    tag: "Community platform",
+    tag: "Non-profit community",
     year: "2023 — present",
-    description:
-      "A non profit community of 4,000+ girls in tech, with mentorship circles, scholarship guidance, and a session series that has hosted founders, engineers, and DevRel leaders from across the world.",
+    description: `A non-profit community platform and mentorship programme for girls in tech: ${STATS.gltMembers} members, ${STATS.gltColleges} colleges, ${STATS.gltSessions} sessions.`,
     stack: ["Community", "Programs", "Partnerships"],
-    link: "https://www.linkedin.com/company/girlsleadingtech/",
+    link: "https://girlsleadingtech.com/",
+    linkLabel: "Visit girlsleadingtech.com",
   },
   {
     title: "Letz Connect",
-    tag: "Networking initiative",
+    tag: "Student mentorship network",
     year: "2023 — present",
-    description:
-      "An initiative that connects students with people already building in tech, turning cold outreach into warm introductions through curated conversations and offline meetups.",
-    stack: ["Events", "Networking", "Content"],
+    description: `${STATS.letzMembers} members and ${STATS.letzMeetups} meetups in the first year, connecting students with seniors already working in tech.`,
+    stack: ["Events", "Mentorship", "Networking"],
+    link: "https://www.letzconnect.xyz/",
+    linkLabel: "Visit the community",
   },
   {
-    title: "DevRel Uni Journeys",
+    title: "The DevRel Uni Show",
     tag: "Podcast series",
     year: "2025",
-    description:
-      "A long form interview series with developer relations professionals across 12+ countries, produced end to end, from guest research and scripting to editing and distribution.",
+    description: `A long form interview series with ${STATS.showGuests} DevRel professionals across ${STATS.showCountries} countries, produced end to end, from guest research and scripting to editing and distribution.`,
     stack: ["Podcast", "Editing", "Distribution"],
-    link: "https://www.youtube.com/@devreluni",
+    link: "/content#devrel-uni",
+    linkLabel: "Watch the episodes",
   },
   {
-    title: "This portfolio",
-    tag: "Web app",
-    year: "2026",
-    description:
-      "An open source personal site with a hidden admin panel, live GitHub contribution graph, and an accessibility widget with multi language support.",
-    stack: ["React", "TypeScript", "Tailwind"],
-    link: "https://github.com/manik-007",
+    title: "CMX Mohali",
+    tag: "Community chapter",
+    year: "Chapter director",
+    description: `A local chapter for community builders: ${STATS.cmxMembers} members and ${STATS.cmxEvents} events, with speakers from Microsoft, Appwrite and Hashnode.`,
+    stack: ["Chapter", "Events", "Speakers"],
   },
 ];
 
@@ -63,7 +65,7 @@ const ProjectsPage = () => {
         <div className="max-w-3xl mx-auto">
           <SectionHeading
             eyebrow="Projects"
-            description="Things I have built, shipped, and kept running, from communities to code."
+            description="Communities and programmes I have built and kept running, with the numbers."
           >
             Selected projects
           </SectionHeading>
@@ -92,14 +94,22 @@ const ProjectsPage = () => {
                     </span>
                   ))}
                 </div>
-                {p.link && (
+                {p.link && p.link.startsWith("/") && (
+                  <Link
+                    to={p.link}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:opacity-70 transition-opacity"
+                  >
+                    {p.linkLabel || "View project"} <ArrowUpRight size={15} />
+                  </Link>
+                )}
+                {p.link && !p.link.startsWith("/") && (
                   <a
                     href={p.link}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:opacity-70 transition-opacity"
                   >
-                    View project <ArrowUpRight size={15} />
+                    {p.linkLabel || "View project"} <ArrowUpRight size={15} />
                   </a>
                 )}
               </article>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Youtube, Instagram, Github, Linkedin, Twitter, Send, Calendar, Twitch } from "lucide-react";
-import profileImg from "@/assets/profile.jpg";
+import { Youtube, Instagram, Github, Linkedin, Twitter, Send, Calendar, Twitch, Mail, FileText } from "lucide-react";
+import profileImg from "@/assets/profile.webp";
+import { STATS } from "@/lib/stats";
 
 const SOCIALS = [
   { icon: Youtube, href: "https://www.youtube.com/@themanikdiaries", label: "YouTube" },
@@ -51,8 +52,9 @@ const useTypingAnimation = (words: string[], typingSpeed = 100, deletingSpeed = 
 
 const Hero = () => {
   const siteContent = useSiteContent();
-  const heroRoles = siteContent.hero?.roles || ["Builder", "Creator", "Educator", "Podcaster"];
-  const milestones = siteContent.hero?.milestones || [];
+  const heroRoles = siteContent.hero?.roles || ["Community Manager", "DevRel"];
+  const email = siteContent.settings?.email || "manik.officialwork@gmail.com";
+  const resumeUrl = siteContent.settings?.resumeUrl;
   const typedRole = useTypingAnimation(heroRoles);
 
   return (
@@ -74,25 +76,42 @@ const Hero = () => {
             </p>
           </div>
           <div className="w-56 h-56 sm:w-36 sm:h-36 shrink-0 overflow-hidden rounded-2xl border border-border shadow-sm order-2 sm:order-1">
-            <img src={profileImg} alt="Manik" className="w-full h-full object-cover" loading="eager" />
+            <img src={profileImg} alt="Manik" width={480} height={480} className="w-full h-full object-cover" loading="eager" fetchPriority="high" />
           </div>
         </div>
 
-        {/* Tagline */}
-        <p className="font-serif text-lg sm:text-xl italic text-muted-foreground text-center sm:text-left mb-8 leading-relaxed no-justify">
-          "{siteContent.hero?.tagline || "I build for impact and bring people together."}"
-        </p>
-
-        {/* Milestones */}
-        {milestones.length > 0 && (
-          <ul className="space-y-2 mb-8 border-l-2 border-border pl-4 sm:pl-5 no-justify">
-            {milestones.map((m, i) => (
-              <li key={i} className="text-sm sm:text-[0.95rem] text-muted-foreground leading-relaxed">
-                {m}
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* What I do, where, and how to reach me */}
+        <div className="mb-8 text-center sm:text-left no-justify">
+          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-foreground leading-snug">
+            Community manager and DevRel for developer tools.
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+            I took <strong>Girls Leading Tech</strong> from an idea to <strong>{STATS.gltMembers} members</strong> across{" "}
+            <strong>{STATS.gltColleges} colleges</strong>, run <strong>CMX Mohali</strong>, and look after HackAura's{" "}
+            <strong>{STATS.hackauraDiscord} member</strong> developer Discord.
+          </p>
+          <p className="mt-3 text-sm text-foreground">
+            {STATS.location} · open to community and DevRel roles
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-80"
+            >
+              <Mail size={16} /> Email me
+            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                <FileText size={16} /> Resume (PDF)
+              </a>
+            )}
+          </div>
+        </div>
 
         {/* Socials */}
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-3 pt-2 border-t border-border">

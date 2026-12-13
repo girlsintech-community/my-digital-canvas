@@ -68,14 +68,6 @@ const SECTIONS: DiarySection[] = [
     ),
   },
   {
-    title: "Favourite Articles",
-    icon: BookOpen,
-    description: "Articles and reads that left a lasting impression.",
-    content: (
-      <p className="mt-4 text-xs italic text-muted-foreground/60">Content coming soon...</p>
-    ),
-  },
-  {
     title: "Bookshelf",
     icon: BookOpen,
     description: "Books Manik has read or is currently reading.",
@@ -162,7 +154,7 @@ const DiaryPage = () => (
     <Nav />
     <main className="pt-24 pb-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <SectionHeading>Manik's Diary</SectionHeading>
+        <SectionHeading>Off the clock</SectionHeading>
         <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
           A personal corner of the internet — a living document of interests, travels, tools, and the little things that make life meaningful.
         </p>

@@ -7,6 +7,7 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 import { Sparkles, Heart, Award, Users, Globe, ArrowRight, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import CompanyLogo from "@/components/CompanyLogo";
+import { STATS } from "@/lib/stats";
 
 const AboutPage = () => {
   const content = useSiteContent();
@@ -41,7 +42,7 @@ const AboutPage = () => {
             <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-sm space-y-6 text-foreground/90 leading-relaxed text-base sm:text-lg">
               <div className="flex items-center gap-3 text-primary font-semibold font-mono text-xs sm:text-sm">
                 <Sparkles className="w-5 h-5" />
-                <span>BUILDER • COMMUNITY ARCHITECT • GROWTH CATALYST</span>
+                <span>COMMUNITY MANAGER • DEVREL</span>
               </div>
               {content.about.paragraphs.map((p, idx) => (
                 <p key={idx} dangerouslySetInnerHTML={{ __html: p }} />
@@ -70,7 +71,7 @@ const AboutPage = () => {
                   </div>
                   <h3 className="font-bold text-base text-foreground">High Execution</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    From 55+ tech sessions to 8 ETH India events — scaling partnerships and operational excellence with speed.
+                    From {STATS.gltSessions} mentorship sessions to 8 ETH India events — scaling partnerships and operational excellence with speed.
                   </p>
                 </div>
                 <div className="p-5 rounded-xl border border-border bg-card/40 space-y-2">
@@ -84,6 +85,18 @@ const AboutPage = () => {
                 </div>
               </div>
             </div>
+
+            {/* Journey so far */}
+            {(content.hero?.milestones || []).length > 0 && (
+              <div className="border-t border-border pt-8 space-y-4">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-foreground">The journey so far</h3>
+                <ul className="space-y-2 border-l-2 border-border pl-5 no-justify">
+                  {content.hero.milestones.map((m, i) => (
+                    <li key={i} className="text-base text-muted-foreground leading-relaxed">{m}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Detailed Story Section */}
             {detailedParagraphs.length > 0 && (
@@ -120,7 +133,7 @@ const AboutPage = () => {
                 </li>
                 <li className="flex items-center gap-2">
                   <CompanyLogo name="Girls Leading Tech" size={18} />
-                  <span>Founder, Girls Leading Tech (4,000+ Members)</span>
+                  <span>Founder, Girls Leading Tech ({STATS.gltMembers} Members)</span>
                 </li>
               </ul>
             </div>

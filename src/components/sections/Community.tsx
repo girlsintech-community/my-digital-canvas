@@ -1,8 +1,9 @@
 import SectionHeading from "./SectionHeading";
+import { STATS as SITE_STATS } from "@/lib/stats";
 import CompanyLogo from "@/components/CompanyLogo";
 
 const STATS = [
-  { value: "4,000", label: "members" },
+  { value: SITE_STATS.gltMembers, label: "members" },
   { value: "pan india", label: "reach" },
   { value: "women", label: "in tech focus" },
 ];
@@ -15,7 +16,7 @@ const Community = () => (
       </div>
       <SectionHeading
         eyebrow="The Community I Am Building"
-        description="A 4,000-girl-strong movement across India, building a future where every girl in tech feels seen, supported, and unstoppable."
+        description={`A ${SITE_STATS.gltMembers} member movement across India, building a future where every girl in tech feels seen, supported, and unstoppable.`}
       >
         Girls Leading Tech
       </SectionHeading>

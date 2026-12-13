@@ -10,6 +10,7 @@ import Skills from "@/components/sections/Skills";
 import Footer from "@/components/sections/Footer";
 import { Download, Eye } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
+import { STATS } from "@/lib/stats";
 
 const Resume = () => {
   const content = useSiteContent();
@@ -88,15 +89,16 @@ const Resume = () => {
                 MANIK
               </h1>
               <p className="font-serif italic text-sm sm:text-base text-muted-foreground mb-2">
-                Builder • Community Architect • Growth Catalyst
+                Community Manager • DevRel
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Chandigarh, India · manik.officialwork@gmail.com ·{" "}
+                {STATS.location} · manik.officialwork@gmail.com ·{" "}
                 <a href="https://www.linkedin.com/in/mrmanik/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">linkedin.com/in/mrmanik</a> ·{" "}
                 <a href="https://github.com/manik-007" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">github.com/manik-007</a>
               </p>
             </div>
 
+            <WorkExperience id="community-experience" title="Community & DevRel Experience" items={content.communityWork} />
             <WorkExperience />
             <Education />
             <Skills />

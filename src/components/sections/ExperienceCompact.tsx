@@ -6,7 +6,10 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 
 const ExperienceCompact = () => {
   const content = useSiteContent();
-  const experiences = content.work && content.work.length > 0 ? content.work : [];
+  const groups = [
+    { label: "Community & DevRel", items: content.communityWork || [] },
+    { label: "Professional roles", items: content.work || [] },
+  ].filter((g) => g.items.length > 0);
   const [open, setOpen] = useState<string | null>(null);
 
   return (
@@ -14,13 +17,16 @@ const ExperienceCompact = () => {
       <div className="max-w-3xl mx-auto w-full">
         <SectionHeading
           eyebrow="Experience"
-          description="Roles across community, business development, and Web3 operations."
+          description="Communities I started and ran, then the roles I was hired for."
         >
-          Where I've worked
+          Community & DevRel experience
         </SectionHeading>
 
+        {groups.map((g) => (
+        <div key={g.label} className="mb-8 last:mb-0">
+        <p className="no-justify text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-2 text-left">{g.label}</p>
         <div className="divide-y divide-border/70 border-y border-border/70">
-          {experiences.map((e) => {
+          {g.items.map((e) => {
             const isOpen = open === e.id;
             return (
               <div key={e.id} className="py-4">
@@ -57,8 +63,7 @@ const ExperienceCompact = () => {
                       ) : (
                         <span className="text-foreground/90 font-medium">{e.company}</span>
                       )}
-                      {" • "}
-                      {e.period}
+                      {e.period ? ` • ${e.period}` : ""}
                       {e.location ? ` • ${e.location}` : ""}
                     </p>
                   </div>
@@ -80,6 +85,8 @@ const ExperienceCompact = () => {
             );
           })}
         </div>
+        </div>
+        ))}
       </div>
     </section>
   );

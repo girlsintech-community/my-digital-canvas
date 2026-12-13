@@ -4,6 +4,7 @@ import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
 import SectionHeading from "@/components/sections/SectionHeading";
 import ArticleCard from "@/components/ArticleCard";
+import { STATS } from "@/lib/stats";
 import { getYouTubeThumb } from "@/lib/youtube";
 
 type ArticleCategory = {
@@ -216,6 +217,27 @@ const DEVREL_UNI_EPISODES = [
   { name: "Akhil Nanavati", role: "Web3 Contributor", location: "Mumbai, India", youtube: "https://youtu.be/AxswgAe0btA", linkedin: "https://www.linkedin.com/in/akhil-nanavati-386867190/" },
 ];
 
+const FEATURED_WRITING = [
+  {
+    title: "2 years of Girls Leading Tech: a journey from an idea to evolution",
+    note: `How a non-profit grew to ${STATS.gltMembers} members across ${STATS.gltColleges} colleges, and what it still lacks.`,
+    link: "https://manik007.hashnode.dev/2-years-of-girls-leading-tech-a-journey-from-an-idea-to-evolution",
+    platform: "Hashnode",
+  },
+  {
+    title: "What am I building at DevRel Uni?",
+    note: "Notes from the DevRel Uni cohort on the programme I am building, and what DevRel actually does.",
+    link: "https://medium.com/@manik23265/what-am-i-building-at-devrel-uni-aaee215b82bf",
+    platform: "Medium",
+  },
+  {
+    title: "Why I started Girls in Tech?",
+    note: "The story behind the community, and the problem I wanted to fix.",
+    link: "https://manik007.hashnode.dev/why-i-started-girls-in-tech",
+    platform: "Hashnode",
+  },
+];
+
 const INITIAL_ARTICLES = 4;
 
 const ContentPage = () => {
@@ -223,7 +245,9 @@ const ContentPage = () => {
   const [showAllArticles, setShowAllArticles] = useState(false);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = window.location.hash ? document.querySelector(window.location.hash) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, []);
 
   const category = CATEGORIES[activeTab];
@@ -234,6 +258,26 @@ const ContentPage = () => {
       <Nav />
       <div className="pt-24 pb-12 px-6 sm:px-10">
         <div className="max-w-3xl mx-auto">
+          {/* Featured writing */}
+          <SectionHeading eyebrow="Writing" description="Three pieces to start with, on building communities and what DevRel actually does.">
+            Start here
+          </SectionHeading>
+          <ol className="mb-16 divide-y divide-border border-y border-border text-left">
+            {FEATURED_WRITING.map((w, i) => (
+              <li key={w.link}>
+                <a href={w.link} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-4 py-5">
+                  <span className="no-justify text-sm tabular-nums text-muted-foreground pt-0.5">0{i + 1}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="no-justify block font-semibold text-foreground leading-snug group-hover:underline underline-offset-4">{w.title}</span>
+                    <span className="no-justify mt-1 block text-sm text-muted-foreground leading-relaxed">{w.note}</span>
+                    <span className="no-justify mt-2 block text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{w.platform}</span>
+                  </span>
+                  <ArrowUpRight size={16} className="shrink-0 mt-1 text-foreground" />
+                </a>
+              </li>
+            ))}
+          </ol>
+
           {/* Articles Section */}
           <SectionHeading>Articles & Threads</SectionHeading>
           <div className="flex flex-wrap justify-center gap-2 mb-10 mt-6">
@@ -303,7 +347,7 @@ const ContentPage = () => {
             </div>
 
 
-            <div className="mt-16 border-t border-border pt-12">
+            <div id="devrel-uni" className="mt-16 border-t border-border pt-12 scroll-mt-24">
               <SectionHeading eyebrow="Special series" description="Conversations with builders and developer relations professionals across the world.">DevRel Uni Journeys</SectionHeading>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {DEVREL_UNI_EPISODES.map((episode, index) => {
