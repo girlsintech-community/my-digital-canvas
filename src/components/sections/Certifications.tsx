@@ -13,13 +13,15 @@ const Certifications = () => {
         </h2>
       </div>
       <div className="space-y-4">
-        {certCategories.map((c) => (
-          <div key={c.id || c.category}>
-            <h3 className="font-serif italic font-semibold text-foreground text-sm mb-1">{c.category}</h3>
-            <ul className="list-disc list-outside pl-5 space-y-1">
-              {c.items.map((item) => (
-                <li key={item.name} className="text-sm text-foreground/90 leading-relaxed">
-                  <span className="inline-flex items-center gap-1.5">
+        {certCategories.map((category) => (
+          <div key={category.id || category.category}>
+            {certCategories.length > 1 && (
+              <h3 className="font-serif italic font-semibold text-foreground text-sm mb-1">{category.category}</h3>
+            )}
+            <ul className="space-y-2">
+              {category.items.map((item) => (
+                <li key={item.name} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 text-sm leading-relaxed">
+                  <span className="inline-flex items-center gap-1.5 text-foreground/90">
                     <CompanyLogo name={item.name} size={16} />
                     {item.link ? (
                       <a href={item.link} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-muted-foreground transition-colors">
@@ -29,6 +31,7 @@ const Certifications = () => {
                       <span>{item.name}</span>
                     )}
                   </span>
+                  {item.date && <span className="font-serif italic text-muted-foreground shrink-0">{item.date}</span>}
                 </li>
               ))}
             </ul>

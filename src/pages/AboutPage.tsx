@@ -71,7 +71,7 @@ const AboutPage = () => {
                   </div>
                   <h3 className="font-bold text-base text-foreground">High Execution</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    From {STATS.gltSessions} mentorship sessions to 8 ETH India events — scaling partnerships and operational excellence with speed.
+                    From {STATS.gltSessions} mentorship sessions to 400+ ML projects — scaling programs and operational excellence with speed.
                   </p>
                 </div>
                 <div className="p-5 rounded-xl border border-border bg-card/40 space-y-2">
@@ -80,7 +80,7 @@ const AboutPage = () => {
                   </div>
                   <h3 className="font-bold text-base text-foreground">Relentless Empathy</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Recognised as Youngest CMX Director & McKinsey Fellow because genuine care for people drives everything I do.
+                    Recognised as CMX Director of the Month and a STEM Educator Award winner because genuine care for people drives everything I do.
                   </p>
                 </div>
               </div>
@@ -121,19 +121,19 @@ const AboutPage = () => {
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-foreground/90 font-medium">
                 <li className="flex items-center gap-2">
                   <CompanyLogo name="CMX" size={18} />
-                  <span>Youngest CMX Director Worldwide</span>
+                  <span>CMX Director of the Month</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
                   <span>STEM Educator Award Winner</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CompanyLogo name="McKinsey" size={18} />
-                  <span>McKinsey Forward Fellow</span>
+                  <CompanyLogo name="The Community Collective" size={18} />
+                  <span>6,500 USD Community Collective Scholarship</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CompanyLogo name="Girls Leading Tech" size={18} />
-                  <span>Founder, Girls Leading Tech ({STATS.gltMembers} Members)</span>
+                  <span>Community Lead, Girls Leading Tech ({STATS.gltMembers} Members)</span>
                 </li>
               </ul>
             </div>

@@ -13,8 +13,8 @@ const COMMUNITIES_BUILT = [
   {
     org: "Girls Leading Tech",
     link: "https://www.linkedin.com/company/girlsleadingtech/",
-    role: "Founder & Builder",
-    period: "June 2024 – Present",
+    role: "Founder & Community Lead",
+    period: "July 2024 – Present",
     bullets: [
       `Founded Girls Leading Tech from a WhatsApp group of 5 girls into a thriving community of <strong>${STATS.gltMembers} members</strong> across <strong>${STATS.gltColleges} colleges</strong> and <strong>${STATS.gltStates} Indian states</strong>.`,
       "Built and managed a <strong>15-member core team</strong>, driving operations, events, partnerships, and growth strategy.",

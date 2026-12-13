@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Nav from "@/components/sections/Nav";
 import Education from "@/components/sections/Education";
 import WorkExperience from "@/components/sections/WorkExperience";
+import ResumeProjects from "@/components/sections/ResumeProjects";
 import Certifications from "@/components/sections/Certifications";
 import Awards from "@/components/sections/Awards";
 import Recommendations from "@/components/sections/Recommendations";
@@ -55,10 +56,6 @@ const Resume = () => {
     }
   };
 
-  const handleViewResume = () => {
-    if (resumeUrl) window.open(resumeUrl, "_blank", "noopener,noreferrer");
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground print:bg-white print:text-black">
       <Nav />
@@ -66,12 +63,14 @@ const Resume = () => {
         <div className="max-w-3xl mx-auto overflow-hidden">
           <div className="flex flex-wrap justify-end gap-2 mb-6 print:hidden">
             {resumeUrl && (
-              <button
-                onClick={handleViewResume}
+              <a
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted transition-colors text-foreground"
               >
                 <Eye size={16} /> View Resume
-              </button>
+              </a>
             )}
             <button
               onClick={handleDownload}
@@ -92,19 +91,19 @@ const Resume = () => {
                 Community Manager • DevRel
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                {STATS.location} · manik.officialwork@gmail.com ·{" "}
+                {STATS.location} · +91 8059422804 · manik.officialwork@gmail.com ·{" "}
                 <a href="https://www.linkedin.com/in/mrmanik/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">linkedin.com/in/mrmanik</a> ·{" "}
                 <a href="https://github.com/manik-007" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">github.com/manik-007</a>
               </p>
             </div>
 
-            <WorkExperience id="community-experience" title="Community & DevRel Experience" items={content.communityWork} />
             <WorkExperience />
-            <Education />
+            <ResumeProjects />
             <Skills />
-            <Certifications />
             <Awards />
+            <Certifications />
             <Extracurriculars />
+            <Education />
 
             <section id="github-contributions" className="mb-8 text-left">
               <div className="border-b border-foreground/30 pb-1 mb-4 flex items-baseline justify-between gap-4 flex-wrap">

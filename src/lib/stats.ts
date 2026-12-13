@@ -5,7 +5,7 @@ export const STATS = {
   graduation: "July 2027",
   gltMembers: "4,500+",
   gltColleges: "1,100+",
-  gltStates: "23+",
+  gltStates: "25+",
   gltSessions: "125+",
   gltFollowers: "20,000+",
   showGuests: "15",

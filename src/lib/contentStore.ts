@@ -11,6 +11,15 @@ export interface WorkItem {
   bullets: string[];
 }
 
+export interface ResumeProject {
+  id: string;
+  title: string;
+  category: string;
+  period: string;
+  website?: string;
+  bullets: string[];
+}
+
 export interface ImpactItem {
   id: string;
   metric: string;
@@ -85,7 +94,7 @@ export interface AwardItem {
 export interface CertCategory {
   id: string;
   category: string;
-  items: { name: string; link?: string }[];
+  items: { name: string; link?: string; date?: string }[];
 }
 
 export interface SiteContent {
@@ -109,6 +118,7 @@ export interface SiteContent {
   whatIDo: WhatIDoCard[];
   work: WorkItem[];
   communityWork: WorkItem[];
+  resumeProjects: ResumeProject[];
   impact: ImpactItem[];
   education: EducationItem[];
   awards: AwardItem[];
@@ -122,6 +132,8 @@ export interface SiteContent {
     technical: string[];
     nonTechnical: string[];
     interpersonal: string[];
+    tools: string[];
+    interests: string[];
   };
   testimonials: TestimonialItem[];
   eventsOrganised: EventItem[];
@@ -146,7 +158,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     name: "Manik",
     tagline: "I build for impact and bring people together.",
     bioParagraph1: `Hey, I'm Manik, a community manager and DevRel in ${STATS.city}, moving to Bengaluru in ${STATS.graduation}. Founder of Girls Leading Tech (${STATS.gltMembers} members across ${STATS.gltColleges} colleges).`,
-    bioParagraph2: "Ex-Business Development Manager @ BlockOn Ventures, Ex-Community Manager @ ProPeers & Association for Cyber Security. Youngest CMX Director Worldwide, STEM Educator Award winner, and McKinsey Forward Fellow.",
+    bioParagraph2: "Community Lead @ Girls Leading Tech, formerly Community Manager @ ProPeers & Association for Cyber Security. CMX Director of the Month, STEM Educator Award winner, and Aspire Leadership Development Program alum.",
     location: STATS.location,
     milestones: [
       "Started YouTube at the age of 14.",
@@ -166,20 +178,20 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "I started my journey with <a href=\"https://acssociety.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">ACS</a>, a cyber security centric community where I used to host security talks, do email marketing, and create GTM strategies. Served as a community manager there and led a team of 6. Followed by starting a Blockchain Community called <a href=\"https://www.linkedin.com/company/lamit-club/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Lamit Club</a> in my region where I hosted online and offline events, leading a team of 20 people.",
       `With time, I contributed to creating more impact in the developer ecosystem to make it inclusive, so I started a Non-Profit Community called <a href=\"https://www.linkedin.com/company/girlsleadingtech/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Girls Leading Tech</a> to support and empower girls across India. Nurtured the community from <strong>0 to ${STATS.gltMembers} girls</strong> across <strong>${STATS.gltColleges} colleges</strong>, impacting thousands of girls via social media, and we organised <strong>${STATS.gltSessions} mentorship sessions</strong>.`,
       `I also represent <a href=\"https://www.cmxhub.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">CMX</a> as their chapter director of my local region where I hosted <strong>${STATS.showGuests} DevRel professionals across ${STATS.showCountries} countries</strong> for The DevRel Uni Show. Recordings are available on my <a href=\"https://www.youtube.com/@themanikdiaries\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">YouTube Channel</a>.`,
-      "I got enrolled in Global programs like <a href=\"https://thecommunitycollective.co/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">The Community Collective</a>, <a href=\"https://www.aspireleaders.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Aspire Institute</a>, <a href=\"https://www.mckinsey.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">McKinsey Forward Leaders</a>, and <a href=\"https://www.udacity.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Udacity Fellowship</a> where I learnt about Community Building, AI, and Inclusive use of technology.",
+      "I got enrolled in global programs like <a href=\"https://thecommunitycollective.co/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">The Community Collective</a>, <a href=\"https://www.aspireleaders.org/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Aspire Institute</a>, and the <a href=\"https://www.udacity.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">AWS AIML Scholars Fellowship by Udacity</a> where I learnt about community building, AI, leadership, and inclusive use of technology.",
       "To support students of my university, I started <a href=\"https://www.letzconnect.xyz/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline underline-offset-4 text-foreground hover:opacity-80\">Letz Connect</a> to connect them with their seniors and provide them with mentorship and the right guidance early on, building a place which I hoped existed before. Grew it to <strong>500+ members</strong>, hosting <strong>100+ meetups in 1 year</strong>.",
       "Along the way I organised many events, hackathons, cohorts, fellowship programs, and mentored many aspiring community leaders and students in their learning phase. Impacting thousands of students through my initiatives.",
     ],
     detailedBio: [
       "My journey began with a simple belief: access to opportunity should never be constrained by background, gender, or location.",
       "Building Girls Leading Tech from scratch taught me that real community isn't built on vanity metrics — it's built on trust, consistency, and genuine care. Over the past few years, we've enabled thousands of young women to break into tech, land global mentorships, and win hackathons.",
-      "Beyond community building, my work spans strategic business development in Web3 with BlockOn Ventures, cybersecurity outreach, podcast hosting, and educational advocacy. Whether I'm negotiating partnerships for ETH Global India Week or mentoring a first-time developer, I bring the same energy: high execution, zero fluff, and human-first leadership.",
+      "Beyond community building, my work spans cybersecurity outreach, podcast hosting, virtual cohorts, and educational advocacy. Whether I'm producing The DevRel Uni Show or mentoring a first-time developer, I bring the same energy: high execution, zero fluff, and human-first leadership.",
     ],
     recognitions: [
-      "Youngest CMX Director Worldwide",
+      "CMX Director of the Month",
       "STEM Educator Award Winner",
-      "McKinsey Forward Fellow",
-      `Founder, Girls Leading Tech (${STATS.gltMembers} Members)`,
+      "The Community Collective Scholarship Recipient",
+      `Community Lead, Girls Leading Tech (${STATS.gltMembers} Members)`,
     ],
   },
   whatIDo: [
@@ -202,15 +214,16 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   work: [
     {
       id: "w1",
-      role: "Business Development Manager",
-      company: "BlockOn Ventures",
-      location: "Malaysia",
-      period: "Sept 2025 – Nov 2025",
-      type: "Remote",
-      website: "https://www.blockon.biz/",
+      role: "Community Lead",
+      company: "Girls Leading Tech",
+      location: "India",
+      period: "July 2024 – Present",
+      type: "Hybrid",
+      website: "https://www.girlsleadingtech.com/",
       bullets: [
-        "Ran partnerships, sponsorships and on-ground operations for India Blockchain Month.",
-        "Reached out to 80+ partners in one week and closed 5+ deals for India Blockchain Month.",
+        `Built and led a community of ${STATS.gltMembers} girls from ${STATS.gltColleges} colleges across ${STATS.gltStates} Indian states.`,
+        `Grew the community’s digital presence to ${STATS.gltFollowers} followers across social platforms.`,
+        `Organized ${STATS.gltSessions} mentorship sessions, workshops, and career guidance programs.`,
       ],
     },
     {
@@ -222,8 +235,8 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       type: "Remote",
       website: "https://www.propeers.in/",
       bullets: [
-        "Reached out to 20+ Colleges and 30+ Leads for mentors.",
-        "Increased 2k User Base Growth by Organizing 2 Seminars and 1 Webinar.",
+        "Reached out to 20+ colleges and 30+ leads for mentors.",
+        "Grew the user base by 2,000 through 2 seminars and 1 webinar.",
       ],
     },
     {
@@ -235,9 +248,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       type: "Hybrid",
       website: "https://acssociety.com/",
       bullets: [
-        "Ran 10 security talks with an average attendance of 50+.",
-        "Ran logistics and production for each talk, coordinating the design and operations teams.",
-        "Reached out to 300+ partners across social platforms.",
+        "Organized 10 security talks with an average attendance of 50+ participants each.",
+        "Managed logistics and production while coordinating with the design and operations teams.",
+        "Reached out to 300+ partners through social media platforms.",
       ],
     },
   ],
@@ -253,20 +266,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       bullets: [
         `Grew the chapter to ${STATS.cmxMembers} members and ran ${STATS.cmxEvents} events with speakers from Microsoft, Appwrite and Hashnode.`,
         `Hosted and published The DevRel Uni Show: ${STATS.showGuests} DevRel professionals across ${STATS.showCountries} countries.`,
-        "CMX Director of the Month (Oct 2024); Most Promising Director Debut.",
-      ],
-    },
-    {
-      id: "c2",
-      role: "Founder",
-      company: "Girls Leading Tech",
-      location: "India",
-      period: "2023 – Present",
-      type: "Non-profit",
-      website: "https://girlsleadingtech.com/",
-      bullets: [
-        `Built a community of ${STATS.gltMembers} girls in tech across ${STATS.gltColleges} colleges in ${STATS.gltStates} states, with ${STATS.gltFollowers} followers.`,
-        `Ran ${STATS.gltSessions} mentorship sessions and a session series that has hosted founders, engineers and DevRel leaders.`,
+        "Awarded CMX Director of the Month.",
       ],
     },
     {
@@ -314,6 +314,30 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       ],
     },
   ],
+  resumeProjects: [
+    {
+      id: "rp1",
+      title: "The DevRel Uni Show",
+      category: "Podcast Series",
+      period: "May 2026 – June 2026",
+      website: "https://thedevrelunishow.vercel.app/",
+      bullets: [
+        `Conceptualized and produced the series featuring ${STATS.showGuests} global developer relations professionals across ${STATS.showCountries} countries.`,
+        "Designed and deployed a custom, responsive website to showcase program impact and highlight member profiles.",
+      ],
+    },
+    {
+      id: "rp2",
+      title: "Machine Learning Cohort",
+      category: "Month-long virtual program",
+      period: "June 2025 – July 2025",
+      website: "/events/organised/ml-cohort",
+      bullets: [
+        "Led and scaled a month-long ML cohort spanning 7+ countries, driving 1,100+ applications in 3 days.",
+        "Drove exceptional engagement and product output, resulting in the successful development of 400+ ML projects.",
+      ],
+    },
+  ],
   impact: [
     {
       id: "imp1",
@@ -331,10 +355,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
     {
       id: "imp3",
-      metric: "8",
-      title: "ETH Global India Week Events",
-      description: "Managed partnerships & operations for Web3 ecosystem growth at BlockOn Ventures.",
-      category: "Partnerships",
+      metric: "400+",
+      title: "Machine Learning Projects",
+      description: "Led a month-long global ML cohort with 1,100+ applications in 3 days and participants across 7+ countries.",
+      category: "Programs",
     },
     {
       id: "imp4",
@@ -347,148 +371,74 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   education: [
     {
       id: "edu1",
-      institution: "CMX Academy",
-      location: "Remote",
-      program: "Community Management Programme",
-      period: "Jun 2024 – Mar 2026",
-      link: "https://www.cmxhub.com/",
-      bullets: [
-        "Selected for CMX Academy's community management programme while serving as chapter director of CMX Mohali.",
-      ],
-    },
-    {
-      id: "edu2",
-      institution: "Udacity",
-      program: "AWS AI & ML Scholar",
-      period: "March 2026 – April 2026",
-      link: "https://www.udacity.com/",
-    },
-    {
-      id: "edu3",
-      institution: "McKinsey & Company",
-      program: "McKinsey Forward Learning Programme — Fellow",
-      period: "Oct 2025 – Dec 2025",
-      link: "https://www.mckinsey.com/",
-      bullets: [
-        "Learned frameworks like APR, EPIC, SMART and how to be more adaptable, resilient while communicating effectively for impact.",
-      ],
-    },
-    {
-      id: "edu4",
-      institution: "The Community Collective",
-      program: "Community Building & Leadership Programme",
-      period: "2024 – 2025",
-      link: "https://thecommunitycollective.co/",
-      bullets: [
-        "Secured full scholarship of $6,000 to be a part of Cohort 6, Cohort 7 and Chaos Pilot Program among 100+ candidates worldwide.",
-      ],
-    },
-    {
-      id: "edu5",
-      institution: "Aspire Institute",
-      program: "Leadership Development Program",
-      period: "March 2025 – May 2025",
-      link: "https://www.aspireleaders.org/",
-    },
-    {
-      id: "edu6",
-      institution: "Chandigarh Group of Colleges Landran",
-      location: "Punjab",
-      program: "B.Tech Computer Science Engineering (CGPA: 7.83)",
-      period: "2023 – 2027",
+      institution: "Chandigarh Group of Colleges, Landran",
+      location: "Punjab, India",
+      program: "Bachelor of Technology in Computer Science and Engineering",
+      period: "Aug 2023 – July 2027",
       link: "https://www.cgc.edu.in/",
-      bullets: [
-        "3rd Year: Founded Letz Connect, GDGoC Mentor, Built Auto Community",
-        "2nd Year: Lamit Club President, GDGoC Community Relations Head, Department of International Affairs Coordinator, Head Coordinator for HackFest 2025",
-        "1st Year: GDSC Member, Tech Amigos Member, THM Club Marketing Team",
-      ],
     },
   ],
   awards: [
     {
       id: "aw1",
-      title: "STEM Educator Award — Community STEM Champion",
-      issuer: "SheCanCode",
-      date: "May 2025",
-      description: "Shortlisted and emerged as a winner for the STEM Educator Award under the Community STEM Champion category.",
-      link: "https://www.linkedin.com/feed/update/urn:li:activity:7330160430851440640",
+      title: "The Community Collective Programme Scholarship",
+      issuer: "The Community Collective",
+      date: "",
+      description: "Secured a 6,500 USD scholarship for The Community Collective Programme.",
+      link: "https://thecommunitycollective.co/",
     },
     {
       id: "aw2",
-      title: "CMX Director of the Month",
+      title: "Director of the Month",
       issuer: "CMX",
-      date: "Oct 2024",
-      description: "",
-      link: "https://www.linkedin.com/feed/update/urn:li:activity:7259609977458216960",
+      date: "",
+      description: "Awarded Director of the Month by CMX.",
+      link: "https://www.cmxhub.com/",
     },
     {
       id: "aw3",
-      title: "CMX — Most Promising Director Debut",
-      issuer: "CMX",
+      title: "STEM Educator Award",
+      issuer: "SheCanCode",
       date: "",
-      description: "",
+      description: "Won the STEM Educator Award by SheCanCode.",
+      link: "https://shecancode.io/",
     },
     {
       id: "aw4",
-      title: "Full Scholarship for Cohort #6 & Cohort #7",
-      issuer: "The Community Collective",
-      date: "Mar 2025",
-      description: "One of six individuals selected for a full scholarship worth $2,600 from a pool of over 50 applicants worldwide, twice.",
+      title: "CMX Community MBA Scholarship",
+      issuer: "CMX",
+      date: "",
+      description: "Secured a 500 USD scholarship for the CMX Community MBA.",
+      link: "https://www.cmxhub.com/the-community-mba",
     },
   ],
   certifications: [
     {
-      id: "cert_cat1",
-      category: "Community",
+      id: "cert_resume",
+      category: "Professional Development",
       items: [
-        { name: "Community Building & Management by The Community Collective", link: "https://media.licdn.com/dms/image/v2/D562DAQG4DdTpbBNawA/profile-treasury-image-shrink_160_160/B56ZbTYzo0H4Ak-/0/1747303219328?e=1775278800&v=beta&t=BTfPkTS9G2VrtbS5YTbWsTtKb-ynnyXb1K3PMpbBaI8" },
-        { name: "Community Automation Course by The Community Collective", link: "" },
-        { name: "The Community Led Event Program Playbook", link: "https://www.linkedin.com/in/mrmanik/overlay/Certifications/1660443723/treasury/" },
-        { name: "Basic Zero to One: Course on Building Meaningful Communities", link: "https://gumroad.com/d/a7ffd6d02db6a8faf2d314da16bd6204" },
-      ],
-    },
-    {
-      id: "cert_cat2",
-      category: "Technical",
-      items: [
-        { name: "Blockchain Fundamentals", link: "https://www.linkedin.com/learning/certificates/55c1ff1c8d60c60f7bfa535d313a439d35ff23afaf5149c07abce14d66e67f61/" },
-        { name: "Full Stack Web Development by Apna College", link: "" },
-        { name: "Google AI Essentials", link: "https://www.credly.com/badges/ae5ffb08-25d5-4e78-ac7c-542c3965864c/public_url" },
-        { name: "Google Professional Cyber Security Certificate", link: "https://www.credly.com/badges/b90a600d-2912-4c89-aa56-9e8e3acd1cb1/public_url" },
+        { name: "Aspire Leadership Development Program", date: "June 2026", link: "https://www.aspireleaders.org/" },
+        { name: "Google Professional Cyber Security Certificate", date: "June 2024", link: "https://www.credly.com/badges/b90a600d-2912-4c89-aa56-9e8e3acd1cb1/public_url" },
+        { name: "AWS AIML Scholars Fellowship by Udacity", date: "March 2026", link: "https://www.udacity.com/" },
       ],
     },
   ],
   extracurriculars: {
-    achievements: [
-      "Internal Finalist at Smart India Hackathon in 2023, 2024, 2025.",
-      "Won National Science Day in Coding Category in 2023.",
-      "Won Techtonic Talks, an IRL Podcast Shooting Competition in 2026.",
-      "Head Coordinator at Hack Heist in 2025.",
-      "Represented Brazil as a Finance Minister in Model United Nations 2024.",
-    ],
+    achievements: [],
     leadershipRoles: [
-      "President of Lamit Club",
-      "Marketing Head of THM Club",
-      "Community Relations Head, Google Developer Group CGC",
-      "Coordinator, Department of International Affairs",
-      "Mentor, GDG On Campus",
-      "Builder, Letz Connect",
-      "Builder, Girls Leading Tech",
+      "Contributed to Developer Relations Foundation as a community member by hosting touchpoint calls.",
+      "Built Letz Connect, an ecosystem in my local region, to promote peer-to-peer mentorship.",
+      "Hosted events as a core team member at Global Shapers Chandigarh Hub by World Economic Forum.",
+      "Managed a team of 20 people as a volunteer lead at DevCon VIII organized by Ethereum Foundation.",
     ],
-    hackathonsAttended: [
-      "Hack This Fall 2024 at Karnavati University, Gujarat",
-      "SIH 2023",
-      "SIH 2024",
-      "SIH 2025",
-      "0 to 1 Hackathon at Chandigarh University",
-      "Vibe-a-thon",
-      "Figma Make-a-thon",
-    ],
+    hackathonsAttended: [],
   },
   skills: {
-    technical: ["Python (beginner)", "Git & GitHub", "HTML/CSS basics", "Discord bot development (in progress)", "AI tooling (ChatGPT, Lovable, Cursor)"],
-    nonTechnical: ["Community Building", "Developer Relations", "Event Production", "Content and Technical Writing", "Podcasting", "Social Media"],
-    interpersonal: ["Leadership", "Public Speaking", "Team Work", "Effective Communication", "Creative", "Analytical Thinker", "Problem Solver", "Decision Making"],
+    interpersonal: ["Leadership", "Public Speaking", "Teamwork", "Decision Making"],
+    technical: ["AI Automation", "Vibe Coding"],
+    nonTechnical: ["Content Creation", "Hosting Podcasts and Events", "Content Strategy", "GTM", "Community Building"],
+    tools: ["GitHub", "VS Code", "Canva", "Notion", "Discord", "Telegram", "Lovable", "Claude", "Antigravity"],
+    interests: ["AI", "Blockchain", "Travelling", "Reading", "Content Writing"],
   },
   testimonials: [
     {
@@ -622,7 +572,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
   ],
   settings: {
-    resumeUrl: "/__l5e/assets-v1/e28e1218-9790-44cf-a32b-70a85216d50f/Manik_Resume.pdf",
+    resumeUrl: "/__l5e/assets-v1/cc7f4a6a-eaaf-491b-8311-548ded81232e/Manik_Resume.pdf",
     resumeFileName: "Manik_Resume.pdf",
     email: "manik.officialwork@gmail.com",
     linkedin: "https://www.linkedin.com/in/mrmanik/",
@@ -636,14 +586,19 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
 };
 
 const STORAGE_KEY = "manik_portfolio_site_content";
+const RESUME_VERSION_KEY = "manik_portfolio_resume_version";
+const RESUME_CONTENT_VERSION = "2026-12-13";
 
 export const getSiteContent = (): SiteContent => {
   if (typeof window === "undefined") return DEFAULT_SITE_CONTENT;
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return DEFAULT_SITE_CONTENT;
+    if (!saved) {
+      localStorage.setItem(RESUME_VERSION_KEY, RESUME_CONTENT_VERSION);
+      return DEFAULT_SITE_CONTENT;
+    }
     const parsed = JSON.parse(saved);
-    return {
+    const merged: SiteContent = {
       ...DEFAULT_SITE_CONTENT,
       ...parsed,
       hero: { ...DEFAULT_SITE_CONTENT.hero, ...(parsed.hero || {}) },
@@ -653,6 +608,7 @@ export const getSiteContent = (): SiteContent => {
       whatIDo: parsed.whatIDo || DEFAULT_SITE_CONTENT.whatIDo,
       work: parsed.work || DEFAULT_SITE_CONTENT.work,
       communityWork: parsed.communityWork || DEFAULT_SITE_CONTENT.communityWork,
+      resumeProjects: parsed.resumeProjects || DEFAULT_SITE_CONTENT.resumeProjects,
       impact: parsed.impact || DEFAULT_SITE_CONTENT.impact,
       education: parsed.education || DEFAULT_SITE_CONTENT.education,
       awards: parsed.awards || DEFAULT_SITE_CONTENT.awards,
@@ -663,6 +619,27 @@ export const getSiteContent = (): SiteContent => {
       articlesWritten: parsed.articlesWritten || DEFAULT_SITE_CONTENT.articlesWritten,
       settings: { ...DEFAULT_SITE_CONTENT.settings, ...(parsed.settings || {}) },
     };
+
+    // Apply the uploaded resume once, without resetting unrelated admin content.
+    if (localStorage.getItem(RESUME_VERSION_KEY) !== RESUME_CONTENT_VERSION) {
+      merged.hero = DEFAULT_SITE_CONTENT.hero;
+      merged.about = DEFAULT_SITE_CONTENT.about;
+      merged.work = DEFAULT_SITE_CONTENT.work;
+      merged.communityWork = DEFAULT_SITE_CONTENT.communityWork;
+      merged.resumeProjects = DEFAULT_SITE_CONTENT.resumeProjects;
+      merged.impact = DEFAULT_SITE_CONTENT.impact;
+      merged.education = DEFAULT_SITE_CONTENT.education;
+      merged.awards = DEFAULT_SITE_CONTENT.awards;
+      merged.certifications = DEFAULT_SITE_CONTENT.certifications;
+      merged.extracurriculars = DEFAULT_SITE_CONTENT.extracurriculars;
+      merged.skills = DEFAULT_SITE_CONTENT.skills;
+      merged.settings.resumeUrl = DEFAULT_SITE_CONTENT.settings.resumeUrl;
+      merged.settings.resumeFileName = DEFAULT_SITE_CONTENT.settings.resumeFileName;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      localStorage.setItem(RESUME_VERSION_KEY, RESUME_CONTENT_VERSION);
+    }
+
+    return merged;
   } catch (e) {
     console.error("Failed to load content from localStorage", e);
     return DEFAULT_SITE_CONTENT;
