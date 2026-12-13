@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CalendarDays, Clock, ExternalLink, MapPin, MonitorSmartphone, Ticket, UserRound, Users, Youtube } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, CalendarDays, Clock, ExternalLink, MapPin, MonitorSmartphone, Ticket, UserRound, Users, UsersRound, Youtube } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
@@ -35,6 +35,8 @@ const EventDetailPage = () => {
     { icon: CalendarDays, label: "Date", value: event.date },
     { icon: MapPin, label: "Location", value: event.location },
     { icon: UserRound, label: "My role", value: event.role ?? (attended ? "Attendee" : "Organiser") },
+    { icon: Building2, label: "Organised by", value: event.organiser },
+    { icon: UsersRound, label: "Attended with", value: event.companions },
     { icon: MonitorSmartphone, label: "Mode", value: event.mode },
     { icon: Clock, label: "Duration", value: event.duration },
     { icon: Ticket, label: "Registrations", value: event.registrations },
