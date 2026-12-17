@@ -43,9 +43,9 @@ const Footer = () => {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link to="/connect" className="inline-flex items-center gap-2 rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80">
-              Get in touch <ArrowUpRight size={16} />
+              Get in Touch <ArrowUpRight size={16} />
             </Link>
-            <a href="mailto:manik.officialwork@gmail.com" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+            <a href="mailto:hey@themanikdiaries.tech" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
               <Mail size={16} /> Email me
             </a>
             {resumeUrl && (
@@ -61,7 +61,7 @@ const Footer = () => {
                 href={s.href}
                 aria-label={s.label}
                 title={s.label}
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="social-icon text-muted-foreground transition-colors"
               >
                 <s.icon size={16} />
               </a>

@@ -224,13 +224,6 @@ const Nav = () => {
               Resume
             </a>
 
-            <a
-              href="/connect"
-              onClick={(e) => handleClick(e, "/connect")}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Connect
-            </a>
 
             <button
               onClick={() => setDark(!dark)}
@@ -344,13 +337,6 @@ const Nav = () => {
               Resume
             </a>
 
-            <a
-              href="/connect"
-              onClick={(e) => handleClick(e, "/connect")}
-              className="block text-sm text-muted-foreground hover:text-foreground transition-colors py-0.5"
-            >
-              Connect
-            </a>
           </div>
         )}
       </nav>

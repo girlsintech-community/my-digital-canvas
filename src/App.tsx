@@ -9,6 +9,7 @@ import ImpactPage from "./pages/ImpactPage.tsx";
 import Index from "./pages/Index.tsx";
 import Resume from "./pages/Resume.tsx";
 import CommunityPage from "./pages/CommunityPage.tsx";
+import LifeDetailPage from "./pages/LifeDetailPage.tsx";
 import DiaryPage from "./pages/DiaryPage.tsx";
 import WallOfLovePage from "./pages/WallOfLovePage.tsx";
 import PodcastsPage from "./pages/PodcastsPage.tsx";
@@ -37,6 +38,7 @@ const App = () => {
             <Route path="/resume" element={<Resume />} />
             <Route path="/community" element={<CommunityPage />} />
             <Route path="/diary" element={<DiaryPage />} />
+            <Route path="/diary/:slug" element={<LifeDetailPage />} />
             <Route path="/wall-of-love" element={<WallOfLovePage />} />
             <Route path="/podcasts" element={<PodcastsPage />} />
             <Route path="/content" element={<ContentPage />} />

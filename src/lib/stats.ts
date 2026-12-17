@@ -1,6 +1,6 @@
 // The one set of public figures and the location line. Every page reads them from here.
 export const STATS = {
-  location: "Bengaluru from July 2027 · currently Chandigarh",
+  location: "Bengaluru from July 2027 · currently India",
   city: "Chandigarh",
   graduation: "July 2027",
   gltMembers: "4,500+",
@@ -8,6 +8,9 @@ export const STATS = {
   gltStates: "25+",
   gltSessions: "125+",
   gltFollowers: "20,000+",
+  podcastsHosted: "30+",
+  sessionsModerated: "120+",
+  eventsHosted: "150+",
   showGuests: "15",
   showCountries: "7",
   cmxMembers: "410+",

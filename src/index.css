@@ -182,3 +182,19 @@ body {
   text-decoration: underline;
 }
 
+
+@layer components {
+  .social-icon:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 3px; }
+  .social-icon[aria-label="YouTube"]:is(:hover, :focus-visible) { color: #FF0000; }
+  .social-icon[aria-label="Instagram"]:is(:hover, :focus-visible) { color: #E4405F; }
+  .social-icon[aria-label="X"]:is(:hover, :focus-visible) { color: #000000; }
+  .social-icon[aria-label="LinkedIn"]:is(:hover, :focus-visible) { color: #0A66C2; }
+  .social-icon[aria-label="GitHub"]:is(:hover, :focus-visible) { color: #181717; }
+  .social-icon[aria-label="Telegram"]:is(:hover, :focus-visible) { color: #26A5E4; }
+  .social-icon[aria-label="Calendly"]:is(:hover, :focus-visible) { color: #006BFF; }
+  .social-icon[aria-label="Bluesky"]:is(:hover, :focus-visible) { color: #0085FF; }
+  .social-icon[aria-label="Twitch"]:is(:hover, :focus-visible) { color: #9146FF; }
+  .social-icon[aria-label="Medium"]:is(:hover, :focus-visible) { color: #000000; }
+  .social-icon[aria-label="Hashnode"]:is(:hover, :focus-visible) { color: #2962FF; }
+  .dark .social-icon:is([aria-label="X"], [aria-label="GitHub"], [aria-label="Medium"]):is(:hover, :focus-visible) { color: #FFFFFF; }
+}

@@ -7,7 +7,7 @@ import { useSiteContent } from "@/hooks/useSiteContent";
 const ExperienceCompact = () => {
   const content = useSiteContent();
   const groups = [
-    { label: "Community & DevRel", items: content.communityWork || [] },
+    { label: "Community & DevRel", items: (content.communityWork || []).filter((item) => !["HackAura", "Nexus"].includes(item.company)) },
     { label: "Professional roles", items: content.work || [] },
   ].filter((g) => g.items.length > 0);
   const [open, setOpen] = useState<string | null>(null);
@@ -36,12 +36,12 @@ const ExperienceCompact = () => {
                   aria-expanded={isOpen}
                 >
                   <div className="shrink-0 mt-1">
-                    <CompanyLogo name={e.company} size={44} />
+                    <CompanyLogo name={e.company === "Devcon VIII" ? "Devcon VIII by Ethereum Foundation" : e.company} size={44} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       <h3 className="font-sans font-semibold text-sm sm:text-base text-foreground">
-                        {e.role}
+                        {e.company === "Letz Connect" ? "Builder" : e.role}
                       </h3>
                       {e.type && (
                         <span className="text-[10px] tracking-wide uppercase px-1.5 py-0.5 rounded border border-border text-muted-foreground">
@@ -58,10 +58,10 @@ const ExperienceCompact = () => {
                           onClick={(ev) => ev.stopPropagation()}
                           className="hover:underline text-foreground/90 font-medium"
                         >
-                          {e.company}
+                          {e.company === "Devcon VIII" ? "Devcon VIII by Ethereum Foundation" : e.company}
                         </a>
                       ) : (
-                        <span className="text-foreground/90 font-medium">{e.company}</span>
+                        <span className="text-foreground/90 font-medium">{e.company === "Devcon VIII" ? "Devcon VIII by Ethereum Foundation" : e.company}</span>
                       )}
                       {e.period ? ` • ${e.period}` : ""}
                       {e.location ? ` • ${e.location}` : ""}

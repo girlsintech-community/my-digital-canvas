@@ -1,4 +1,5 @@
 import { STATS } from "./stats";
+import resumeAsset from "@/assets/resume_manik.pdf.asset.json";
 
 export interface WorkItem {
   id: string;
@@ -303,7 +304,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
     {
       id: "c6",
-      role: "Founder",
+      role: "Builder",
       company: "Letz Connect",
       location: "Chandigarh",
       period: "2023 – Present",
@@ -572,9 +573,9 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     },
   ],
   settings: {
-    resumeUrl: "/__l5e/assets-v1/cc7f4a6a-eaaf-491b-8311-548ded81232e/Manik_Resume.pdf",
-    resumeFileName: "Manik_Resume.pdf",
-    email: "manik.officialwork@gmail.com",
+    resumeUrl: resumeAsset.url,
+    resumeFileName: "resume_manik.pdf",
+    email: "hey@themanikdiaries.tech",
     linkedin: "https://www.linkedin.com/in/mrmanik/",
     github: "https://github.com/manik-007",
     youtube: "https://www.youtube.com/@manikofficialll",
@@ -588,6 +589,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
 const STORAGE_KEY = "manik_portfolio_site_content";
 const RESUME_VERSION_KEY = "manik_portfolio_resume_version";
 const RESUME_CONTENT_VERSION = "2026-12-13";
+const CONTACT_VERSION_KEY = "manik_portfolio_contact_version";
+const CONTACT_VERSION = "2026-12-17";
+const RESUME_FILE_VERSION_KEY = "manik_portfolio_resume_file_version";
+const RESUME_FILE_VERSION = "2026-12-17";
 
 export const getSiteContent = (): SiteContent => {
   if (typeof window === "undefined") return DEFAULT_SITE_CONTENT;
@@ -637,6 +642,20 @@ export const getSiteContent = (): SiteContent => {
       merged.settings.resumeFileName = DEFAULT_SITE_CONTENT.settings.resumeFileName;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       localStorage.setItem(RESUME_VERSION_KEY, RESUME_CONTENT_VERSION);
+    }
+
+    if (localStorage.getItem(CONTACT_VERSION_KEY) !== CONTACT_VERSION) {
+      merged.settings.email = DEFAULT_SITE_CONTENT.settings.email;
+      merged.communityWork = merged.communityWork.map((item) => item.company === "Letz Connect" ? { ...item, role: "Builder" } : item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      localStorage.setItem(CONTACT_VERSION_KEY, CONTACT_VERSION);
+    }
+
+    if (localStorage.getItem(RESUME_FILE_VERSION_KEY) !== RESUME_FILE_VERSION) {
+      merged.settings.resumeUrl = DEFAULT_SITE_CONTENT.settings.resumeUrl;
+      merged.settings.resumeFileName = DEFAULT_SITE_CONTENT.settings.resumeFileName;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      localStorage.setItem(RESUME_FILE_VERSION_KEY, RESUME_FILE_VERSION);
     }
 
     return merged;

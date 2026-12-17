@@ -1,3 +1,5 @@
+import ethereumFoundation from "@/assets/ethereum-foundation.jpg.asset.json";
+
 export const LOGO_MAP: Record<string, string> = {
   "mckinsey": "/logos/mckinsey.png",
   "aspire": "/logos/aspire-institute.png",
@@ -41,6 +43,7 @@ export function getLogoForName(name: string): string | null {
   const lower = name.toLowerCase();
 
   // Specific multi-word check precedence
+  if (lower.includes("devcon") || lower.includes("ethereum foundation")) return ethereumFoundation.url;
   if (lower.includes("cmx academy")) return LOGO_MAP["cmx academy"];
   if (lower.includes("gdg cloud")) return LOGO_MAP["gdg cloud"];
   if (lower.includes("gdg")) return LOGO_MAP["gdg on campus"];

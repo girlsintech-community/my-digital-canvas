@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Youtube, Instagram, Github, Linkedin, Twitter, Send, Calendar, Twitch, Mail, FileText } from "lucide-react";
 import profileImg from "@/assets/profile.webp";
 import { STATS } from "@/lib/stats";
@@ -53,7 +54,7 @@ const useTypingAnimation = (words: string[], typingSpeed = 100, deletingSpeed = 
 const Hero = () => {
   const siteContent = useSiteContent();
   const heroRoles = siteContent.hero?.roles || ["Community Manager", "DevRel"];
-  const email = siteContent.settings?.email || "manik.officialwork@gmail.com";
+  const email = siteContent.settings?.email || "hey@themanikdiaries.tech";
   const resumeUrl = siteContent.settings?.resumeUrl;
   const typedRole = useTypingAnimation(heroRoles);
 
@@ -87,8 +88,8 @@ const Hero = () => {
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
             I took <strong>Girls Leading Tech</strong> from an idea to <strong>{STATS.gltMembers} members</strong> across{" "}
-            <strong>{STATS.gltColleges} colleges</strong>, run <strong>CMX Mohali</strong>, and look after HackAura's{" "}
-            <strong>{STATS.hackauraDiscord} member</strong> developer Discord.
+            <strong>{STATS.gltColleges} colleges</strong>, hosted <strong>{STATS.podcastsHosted} podcasts</strong>, moderated{" "}
+            <strong>{STATS.sessionsModerated} sessions</strong> and hosted <strong>{STATS.eventsHosted} events</strong>.
           </p>
           <p className="mt-3 text-sm text-foreground">
             {STATS.location} · open to community and DevRel roles
@@ -110,6 +111,9 @@ const Hero = () => {
                 <FileText size={16} /> Resume (PDF)
               </a>
             )}
+            <Link to="/connect" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+              Let’s Connect
+            </Link>
           </div>
         </div>
 
@@ -122,7 +126,7 @@ const Hero = () => {
             <a
               key={s.label}
               href={s.href}
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="social-icon text-muted-foreground transition-colors"
               aria-label={s.label}
             >
               <s.icon size={16} className="sm:w-[18px] sm:h-[18px]" />

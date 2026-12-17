@@ -91,7 +91,7 @@ const Resume = () => {
                 Community Manager • DevRel
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                {STATS.location} · +91 8059422804 · manik.officialwork@gmail.com ·{" "}
+                {STATS.location} · +91 8059422804 · hey@themanikdiaries.tech ·{" "}
                 <a href="https://www.linkedin.com/in/mrmanik/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">linkedin.com/in/mrmanik</a> ·{" "}
                 <a href="https://github.com/manik-007" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">github.com/manik-007</a>
               </p>

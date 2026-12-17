@@ -1,7 +1,6 @@
 # Current tasks
 
-- [x] Replace the downloadable resume with the uploaded December 2026 PDF.
-- [x] Align resume roles, projects, education, skills, awards, certifications and responsibilities with the PDF.
-- [x] Update shared figures and project dates that the PDF corrects.
-- [x] Verify the resume page, PDF viewing and downloading on desktop and mobile.
-- [x] Save and commit the completed update.
+- [x] Update email, homepage proof, location, roles, social colors and connect access.
+- [x] Turn Life categories into linked detail pages using existing content.
+- [x] Verify desktop, mobile and saved browser content.
+- [x] Replace the download with the newly received resume_manik.pdf and verify its contents.

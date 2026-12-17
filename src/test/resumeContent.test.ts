@@ -69,4 +69,34 @@ describe("December 2026 resume content", () => {
     expect(migrated.articlesWritten[0].title).toBe("Keep me");
     expect(localStorage.getItem("manik_portfolio_resume_version")).toBe("2026-12-13");
   });
+
+  it("updates the contact email in saved content without replacing the resume or articles", () => {
+    localStorage.setItem("manik_portfolio_resume_version", "2026-12-13");
+    localStorage.setItem("manik_portfolio_resume_file_version", "2026-12-17");
+    localStorage.setItem("manik_portfolio_site_content", JSON.stringify({
+      ...DEFAULT_SITE_CONTENT,
+      settings: { ...DEFAULT_SITE_CONTENT.settings, email: "old@example.com", resumeUrl: "/custom-resume.pdf" },
+      articlesWritten: [{ id: "keep", title: "Keep me", platform: "Medium", link: "https://example.com" }],
+      communityWork: [{ ...DEFAULT_SITE_CONTENT.communityWork.find((item) => item.company === "Letz Connect"), role: "Founder" }],
+    }));
+    const content = getSiteContent();
+    expect(content.settings.email).toBe("hey@themanikdiaries.tech");
+    expect(content.settings.resumeUrl).toBe("/custom-resume.pdf");
+    expect(content.articlesWritten[0].title).toBe("Keep me");
+    expect(content.communityWork[0].role).toBe("Builder");
+  });
+
+  it("replaces a previously saved PDF with the new attachment without resetting work", () => {
+    localStorage.setItem("manik_portfolio_resume_version", "2026-12-13");
+    localStorage.setItem("manik_portfolio_contact_version", "2026-12-17");
+    localStorage.setItem("manik_portfolio_site_content", JSON.stringify({
+      ...DEFAULT_SITE_CONTENT,
+      work: [{ ...DEFAULT_SITE_CONTENT.work[0], role: "My edited role" }],
+      settings: { ...DEFAULT_SITE_CONTENT.settings, resumeUrl: "/previous.pdf", resumeFileName: "previous.pdf" },
+    }));
+    const content = getSiteContent();
+    expect(content.settings.resumeUrl).toBe(DEFAULT_SITE_CONTENT.settings.resumeUrl);
+    expect(content.settings.resumeFileName).toBe("resume_manik.pdf");
+    expect(content.work[0].role).toBe("My edited role");
+  });
 });
