@@ -1,7 +1,8 @@
 import { ATTENDED_EXTRA } from "./eventsAttended";
 import { ORGANISED_EXTRA } from "./eventsOrganised";
+import { SUPPORTING_POSTS } from "./eventsSupportingLinks";
 
-export type EventKind = "attended" | "organised";
+export type EventKind = "attended" | "organised" | "speaker";
 
 export type EventDetail = {
   name: string;
@@ -52,17 +53,54 @@ const ORGANISED_NAMES = [
 
 // Attended events are detailed in eventsAttended.ts, organised events in eventsOrganised.ts.
 
-const build = (names: string[], kind: EventKind, extra: Record<string, Extra>): EventDetail[] =>
-  names.map((name) => ({ name, slug: slugify(name), kind, ...extra[name] }));
+const isLinkedInPost = (url: string) => /https?:\/\/(?:www\.)?(?:lnkd\.in|linkedin\.com)\//i.test(url);
 
-export const EVENTS_ATTENDED = build(ATTENDED_NAMES, "attended", ATTENDED_EXTRA);
-export const EVENTS_ORGANISED = build(ORGANISED_NAMES, "organised", ORGANISED_EXTRA);
+const build = (names: string[], kind: EventKind, extra: Record<string, Extra>): EventDetail[] => {
+  const posts = SUPPORTING_POSTS.filter((post) => post.kind === kind);
+  const allNames = [...new Set([...names, ...posts.map((post) => post.name)])];
+  return allNames.map((name) => {
+    const details = extra[name] ?? {};
+    const supplied = posts.filter((post) => post.name === name);
+    const links = supplied.length
+      ? [
+          ...(details.links ?? []).filter((link) => !isLinkedInPost(link.url)),
+          ...[...new Set(supplied.map((post) => post.url))].map((url, index) => ({
+            label: supplied.length > 1 ? `My LinkedIn post ${index + 1}` : "My LinkedIn post",
+            url,
+          })),
+        ]
+      : details.links;
+    return {
+      name, slug: slugify(name), kind,
+      role: kind === "speaker" ? "Speaker" : kind === "attended" ? "Attendee" : "Organiser",
+      ...details,
+      ...(links ? { links } : {}),
+    };
+  });
+};
+
+// The latest notes identify GenAI Hackathon as organised; keep its detailed information and legacy URL.
+export const EVENTS_ATTENDED = build(ATTENDED_NAMES.filter((name) => name !== "GenAI Hackathon"), "attended", ATTENDED_EXTRA);
+export const EVENTS_ORGANISED = build([...ORGANISED_NAMES, "GenAI Hackathon"], "organised", {
+  ...ORGANISED_EXTRA,
+  "GenAI Hackathon": { ...ATTENDED_EXTRA["GenAI Hackathon"], role: "Organiser" },
+});
+export const EVENTS_SPEAKING = build([], "speaker", {
+  "LinkedIn Masterclass": { recordings: [{ title: "LinkedIn Masterclass", url: "https://www.youtube.com/watch?v=GNn-QlQ8v3I&t=1s" }] },
+  "Hack the Hackathon with Manik": { recordings: [{ title: "Hack the Hackathons", url: "https://www.youtube.com/watch?v=_cMVANraEvw" }] },
+  "Build Your Personal Brand": { recordings: [{ title: "How to Build Your Personal Brand", url: "https://www.youtube.com/watch?v=VB51QTLXFZM" }] },
+  "Benefits of Attending Events & Meetups": { recordings: [{ title: "Benefits of Attending Events & Meetups", url: "https://www.youtube.com/watch?v=79dDFyT4wWw&t=253s" }] },
+  "Build Network": { recordings: [{ title: "Build Your Network", url: "https://www.youtube.com/watch?v=9n8gfN89z34" }] },
+});
+
+export const eventsForKind = (kind: string | undefined): EventDetail[] =>
+  kind === "attended" ? EVENTS_ATTENDED : kind === "organised" ? EVENTS_ORGANISED : kind === "speaker" ? EVENTS_SPEAKING : [];
 
 export const eventPath = (e: Pick<EventDetail, "kind" | "slug">) => `/events/${e.kind}/${e.slug}`;
 
 export const findEvent = (kind: string | undefined, slug: string | undefined): EventDetail | undefined => {
-  const list = kind === "attended" ? EVENTS_ATTENDED : kind === "organised" ? EVENTS_ORGANISED : [];
-  return list.find((e) => e.slug === slug);
+  return eventsForKind(kind).find((e) => e.slug === slug)
+    ?? (kind === "attended" && slug === "genai-hackathon" ? EVENTS_ORGANISED.find((e) => e.slug === slug) : undefined);
 };
 
 // Year of an event, read from its date or, failing that, from its name.

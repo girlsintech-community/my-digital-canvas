@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, Building2, CalendarDays, Clock, ExternalLink, Ma
 import { Link, useParams } from "react-router-dom";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import { EVENTS_ATTENDED, EVENTS_ORGANISED, eventPath, findEvent } from "@/lib/events";
+import { eventsForKind, eventPath, findEvent } from "@/lib/events";
 import { getYouTubeThumb } from "@/lib/youtube";
 
 const EventDetailPage = () => {
@@ -26,15 +26,16 @@ const EventDetailPage = () => {
   }
 
   const attended = event.kind === "attended";
-  const list = attended ? EVENTS_ATTENDED : EVENTS_ORGANISED;
+  const speaking = event.kind === "speaker";
+  const list = eventsForKind(event.kind);
   const index = list.findIndex((e) => e.slug === event.slug);
   const prev = list[index - 1];
   const next = list[index + 1];
-  const backTo = attended ? "/events-attended" : "/events-organised";
+  const backTo = speaking ? "/events-speaking" : attended ? "/events-attended" : "/events-organised";
   const facts = [
     { icon: CalendarDays, label: "Date", value: event.date },
     { icon: MapPin, label: "Location", value: event.location },
-    { icon: UserRound, label: "My role", value: event.role ?? (attended ? "Attendee" : "Organiser") },
+    { icon: UserRound, label: "My role", value: event.role ?? (speaking ? "Speaker" : attended ? "Attendee" : "Organiser") },
     { icon: Building2, label: "Organised by", value: event.organiser },
     { icon: UsersRound, label: "Attended with", value: event.companions },
     { icon: MonitorSmartphone, label: "Mode", value: event.mode },
@@ -58,11 +59,11 @@ const EventDetailPage = () => {
       <div className="pt-24 pb-12 px-6 sm:px-10">
         <div className="max-w-3xl mx-auto text-left">
           <Link to={backTo} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8">
-            <ArrowLeft size={16} /> {attended ? "All events attended" : "All events organised"}
+            <ArrowLeft size={16} /> {speaking ? "All speaking appearances" : attended ? "All events attended" : "All events organised"}
           </Link>
 
           <span className="block text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase mb-3">
-            {attended ? "Event attended" : "Event organised"}
+            {speaking ? "Speaking appearance" : attended ? "Event attended" : "Event organised"}
           </span>
           <h1 className="font-serif text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-left">{event.name}</h1>
 
@@ -84,7 +85,11 @@ const EventDetailPage = () => {
           <div className="mt-10">
             <h2 className="font-serif text-xl font-semibold mb-3">About the event</h2>
             <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-              {event.description ?? "More details about this event will be added here soon."}
+              {event.description ?? (speaking
+                ? "I spoke at this event. Read my LinkedIn post below for the original context and reflections."
+                : attended
+                  ? "I attended this event. Read my LinkedIn post below for the original context and reflections."
+                  : "I helped organise this event. Read my LinkedIn post below for the original context and reflections.")}
             </p>
           </div>
 
@@ -192,7 +197,7 @@ const EventDetailPage = () => {
               <h2 className="font-serif text-xl font-semibold mb-3">Links</h2>
               <div className="flex flex-wrap gap-x-6 gap-y-2">
                 {links.map((l) => (
-                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-muted-foreground">
+                  <a key={l.url} href={l.url} className="inline-flex items-center gap-2 text-sm underline underline-offset-4 hover:text-muted-foreground">
                     {l.label} <ExternalLink size={14} />
                   </a>
                 ))}

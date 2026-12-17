@@ -7,7 +7,7 @@ import Footer from "@/components/sections/Footer";
 import SectionHeading from "@/components/sections/SectionHeading";
 import { getYouTubeThumb } from "@/lib/youtube";
 import CompanyLogo from "@/components/CompanyLogo";
-import { EVENTS_ATTENDED, EVENTS_ORGANISED, eventPath } from "@/lib/events";
+import { EVENTS_ATTENDED, EVENTS_ORGANISED, EVENTS_SPEAKING, eventPath } from "@/lib/events";
 
 const COMMUNITIES_BUILT = [
   {
@@ -572,7 +572,7 @@ const CommunityPage = () => {
 
           {/* Events — Organised & Attended */}
           <div className="mt-16">
-            <SectionHeading>Events — Organised & Attended</SectionHeading>
+            <SectionHeading>Events and Speaking</SectionHeading>
 
             {/* Attended — link to dedicated subpage */}
             <Link
@@ -628,6 +628,14 @@ const CommunityPage = () => {
                 </div>
               )}
             </div>
+
+            <Link to="/events-speaking" className="block border border-border rounded-lg p-5 sm:p-6 mt-4 hover:border-foreground/40 transition-colors">
+              <div className="flex items-center justify-between">
+                <h4 className="font-serif text-lg font-semibold text-foreground">Speaking Appearances ({EVENTS_SPEAKING.length})</h4>
+                <ExternalLink size={18} className="text-muted-foreground" />
+              </div>
+              <p className="text-sm text-muted-foreground mt-2">Talks, workshops and panels, with my original posts and available recordings.</p>
+            </Link>
 
             {/* Hackathons */}
             <div className="border border-border rounded-lg p-5 sm:p-6 mt-4">

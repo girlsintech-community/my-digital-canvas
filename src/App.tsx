@@ -46,6 +46,7 @@ const App = () => {
 
             <Route path="/events-attended" element={<EventsListPage kind="attended" />} />
             <Route path="/events-organised" element={<EventsListPage kind="organised" />} />
+            <Route path="/events-speaking" element={<EventsListPage kind="speaker" />} />
             <Route path="/events/:kind/:slug" element={<EventDetailPage />} />
             <Route path="/connect" element={<ConnectPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

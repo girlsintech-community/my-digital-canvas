@@ -2,11 +2,11 @@ import { ArrowLeft, ChevronDown } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import { EVENTS_ATTENDED, EVENTS_ORGANISED, eventPath, eventYear, hasDetails, type EventDetail, type EventKind } from "@/lib/events";
+import { EVENTS_ATTENDED, EVENTS_ORGANISED, EVENTS_SPEAKING, eventsForKind, eventPath, eventYear, hasDetails, type EventDetail, type EventKind } from "@/lib/events";
 
 type Category = "all" | EventKind;
 
-const CATEGORY_LABEL: Record<Category, string> = { all: "All", attended: "Attended", organised: "Organised" };
+const CATEGORY_LABEL: Record<Category, string> = { all: "All", attended: "Attended", organised: "Organised", speaker: "Speaker" };
 const OTHER = "other";
 
 const initials = (name: string) =>
@@ -23,7 +23,7 @@ const summary = (e: EventDetail) =>
 const EventsListPage = ({ kind = "attended" }: { kind?: EventKind }) => {
   const [params, setParams] = useSearchParams();
   const rawCategory = params.get("category");
-  const category: Category = rawCategory === "all" || rawCategory === "attended" || rawCategory === "organised" ? rawCategory : kind;
+  const category: Category = rawCategory === "all" || rawCategory === "attended" || rawCategory === "organised" || rawCategory === "speaker" ? rawCategory : kind;
   const year = params.get("year") ?? "all";
 
   const setParam = (key: string, value: string) =>
@@ -34,7 +34,7 @@ const EventsListPage = ({ kind = "attended" }: { kind?: EventKind }) => {
     }, { replace: true });
 
   const pool =
-    category === "attended" ? EVENTS_ATTENDED : category === "organised" ? EVENTS_ORGANISED : [...EVENTS_ORGANISED, ...EVENTS_ATTENDED];
+    category === "all" ? [...EVENTS_ORGANISED, ...EVENTS_ATTENDED, ...EVENTS_SPEAKING] : eventsForKind(category);
 
   const counts = new Map<string, number>();
   pool.forEach((e) => {
