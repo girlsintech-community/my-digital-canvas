@@ -8,6 +8,8 @@ import WhatIDo from "@/components/sections/WhatIDo";
 import ExperienceCompact from "@/components/sections/ExperienceCompact";
 import WallOfLove from "@/components/sections/WallOfLove";
 import Footer from "@/components/sections/Footer";
+import Community from "@/components/sections/Community";
+import FeaturedContent from "@/components/sections/FeaturedContent";
 
 const Index = () => {
   const location = useLocation();
@@ -31,6 +33,8 @@ const Index = () => {
       <About />
       <WhatIDo />
       <ExperienceCompact />
+      <Community />
+      <FeaturedContent />
       <WallOfLove />
       <Footer />
     </div>

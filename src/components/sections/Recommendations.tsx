@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import ektaAvatar from "@/assets/recs/ekta-agrawal.webp.asset.json";
 
 const AVATARS = import.meta.glob("@/assets/recs/*.webp", { eager: true, import: "default" }) as Record<string, string>;
 const avatarFor = (slug: string): string | undefined => {
+  if (slug === "ekta-agrawal") return ektaAvatar.url;
   const entry = Object.entries(AVATARS).find(([p]) => p.endsWith(`/${slug}.webp`));
   return entry?.[1];
 };

@@ -12,6 +12,7 @@ import Footer from "@/components/sections/Footer";
 import { Download, Eye } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { STATS } from "@/lib/stats";
+import ResumePdfLink from "@/components/ResumePdfLink";
 
 const Resume = () => {
   const content = useSiteContent();
@@ -38,24 +39,6 @@ const Resume = () => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleDownload = async () => {
-    try {
-      const res = await fetch(resumeUrl);
-      if (!res.ok) throw new Error("Resume download failed");
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = resumeFileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch {
-      window.open(resumeUrl, "_blank");
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background text-foreground print:bg-white print:text-black">
       <Nav />
@@ -63,22 +46,21 @@ const Resume = () => {
         <div className="max-w-3xl mx-auto overflow-hidden">
           <div className="flex flex-wrap justify-end gap-2 mb-6 print:hidden">
             {resumeUrl && (
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <ResumePdfLink
+                url={resumeUrl}
                 className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted transition-colors text-foreground"
               >
                 <Eye size={16} /> View Resume
-              </a>
+              </ResumePdfLink>
             )}
-            <button
-              onClick={handleDownload}
+            <ResumePdfLink
+              url={resumeUrl}
+              download={resumeFileName}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-border rounded-lg hover:bg-muted transition-colors text-foreground"
             >
               <Download size={16} />
               Download PDF
-            </button>
+            </ResumePdfLink>
           </div>
 
 
@@ -91,7 +73,7 @@ const Resume = () => {
                 Community Manager • DevRel
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                {STATS.location} · +91 8059422804 · hey@themanikdiaries.tech ·{" "}
+                {STATS.location} ·{" "}
                 <a href="https://www.linkedin.com/in/mrmanik/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">linkedin.com/in/mrmanik</a> ·{" "}
                 <a href="https://github.com/manik-007" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">github.com/manik-007</a>
               </p>

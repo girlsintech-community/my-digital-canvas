@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Youtube, Instagram, Github, Linkedin, Twitter, Send, Calendar, Twitch, Mail, FileText } from "lucide-react";
 import profileImg from "@/assets/profile.webp";
 import { STATS } from "@/lib/stats";
+import ResumePdfLink from "@/components/ResumePdfLink";
 
 const SOCIALS = [
   { icon: Youtube, href: "https://www.youtube.com/@themanikdiaries", label: "YouTube" },
@@ -102,14 +103,12 @@ const Hero = () => {
               <Mail size={16} /> Email me
             </a>
             {resumeUrl && (
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <ResumePdfLink
+                url={resumeUrl}
                 className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               >
                 <FileText size={16} /> Resume (PDF)
-              </a>
+              </ResumePdfLink>
             )}
             <Link to="/connect" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted">
               Let’s Connect

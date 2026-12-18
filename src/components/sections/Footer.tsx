@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { AdminModal } from "@/components/admin/AdminModal";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { STATS } from "@/lib/stats";
+import ResumePdfLink from "@/components/ResumePdfLink";
 
 const FOOTER_LINKS = [
   { label: "Projects", to: "/projects" },
@@ -49,9 +50,9 @@ const Footer = () => {
               <Mail size={16} /> Email me
             </a>
             {resumeUrl && (
-              <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+              <ResumePdfLink url={resumeUrl} className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted">
                 <FileText size={16} /> Resume (PDF)
-              </a>
+              </ResumePdfLink>
             )}
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

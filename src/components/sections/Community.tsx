@@ -9,7 +9,7 @@ const STATS = [
 ];
 
 const Community = () => (
-  <section id="community" className="py-20 md:py-28 px-6 border-t border-border bg-background">
+  <section id="community" className="py-20 md:py-28 px-6 sm:px-10 border-t border-border bg-background">
     <div className="max-w-3xl mx-auto text-center">
       <div className="flex justify-center mb-3">
         <CompanyLogo name="Girls Leading Tech" size={44} className="rounded-xl shadow-xs" />
