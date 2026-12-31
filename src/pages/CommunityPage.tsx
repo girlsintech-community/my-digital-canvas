@@ -435,7 +435,7 @@ const CommunityCard = ({ org, link, role, period, bullets }: {
 
 const VolunteerCard = ({ org, link, role, period, location, bullets }: { org: string; link?: string; role: string; period?: string; location?: string; bullets: string[] }) => {
   return (
-    <div className="border border-border/80 rounded-xl p-5 sm:p-6 bg-card/40 text-left hover:border-foreground/30 transition-colors shadow-sm">
+    <div id={org === "CMX" ? "cmx" : undefined} className="scroll-mt-24 border border-border/80 rounded-xl p-5 sm:p-6 bg-card/40 text-left hover:border-foreground/30 transition-colors shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
         <h4 className="font-bold text-foreground text-base sm:text-lg">
           {role}
@@ -532,7 +532,9 @@ const CommunityPage = () => {
   const visibleSpaces = showAllSpaces ? TWITTER_SPACES : TWITTER_SPACES.slice(0, INITIAL_SPACES);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, []);
 
   return (
